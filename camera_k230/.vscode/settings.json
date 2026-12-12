@@ -1,0 +1,12 @@
+{
+    "python.analysis.extraPaths": [
+        "C:\\Users\\19920\\.kendryte\\k230_canmv_stubs\\dad9f9fb40eae284221534affabb065ae24d2d62",
+        "c:\\Users\\19920\\AppData\\Local\\Temp\\canmv-vscode-19920\\7a96db1e94f3e3ff\\remote",
+        "c:\\Users\\19920\\AppData\\Local\\Temp\\canmv-vscode-19920\\7a96db1e94f3e3ff\\remote\\sdcard",
+        "c:\\Users\\19920\\AppData\\Local\\Temp\\canmv-vscode-19920\\7a96db1e94f3e3ff\\remote\\data",
+        "c:\\Users\\19920\\AppData\\Local\\Temp\\canmv-vscode-19920\\7a96db1e94f3e3ff\\remote\\udisk",
+        "c:\\Users\\19920\\AppData\\Local\\Temp\\canmv-vscode-19920\\7a96db1e94f3e3ff\\remote\\sdcard\\examples\\05-AI-Demo",
+        "c:\\Users\\19920\\AppData\\Local\\Temp\\canmv-vscode-19920\\7a96db1e94f3e3ff\\remote\\sdcard\\examples\\26-xiaozhi"
+    ],
+    "python.analysis.stubPath": "C:\\Users\\19920\\.kendryte\\k230_canmv_pylance\\7a96db1e94f3e3ff\\typings"
+}
