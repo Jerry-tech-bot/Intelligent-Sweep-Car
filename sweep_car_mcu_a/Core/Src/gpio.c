@@ -45,16 +45,13 @@ void MX_GPIO_Init(void)
   GPIO_InitTypeDef GPIO_InitStruct = {0};
 
   /* GPIO Ports Clock Enable */
-  __HAL_RCC_GPIOC_CLK_ENABLE();
   __HAL_RCC_GPIOD_CLK_ENABLE();
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOC, BRUSH_AIN1_Pin|BRUSH_AIN2_Pin, GPIO_PIN_RESET);
-
-  /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, MOTOR_AIN1_Pin|MOTOR_AIN2_Pin|VL53L1X_XSHUT_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, BRUSH_PWMA_Pin|BRUSH_PWMB_Pin|MOTOR_AIN1_Pin|MOTOR_AIN2_Pin
+                          |VL53L1X_XSHUT_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, MOTOR_BIN1_Pin|MOTOR_BIN2_Pin|HCSR04_2_TRIG_Pin|HCSR04_TRIG_Pin, GPIO_PIN_RESET);
@@ -65,15 +62,8 @@ void MX_GPIO_Init(void)
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, MPU6050_SCL_Pin|MPU6050_SDA_Pin, GPIO_PIN_SET);
 
-  /*Configure GPIO pins : BRUSH_AIN1_Pin BRUSH_AIN2_Pin */
-  GPIO_InitStruct.Pin = BRUSH_AIN1_Pin|BRUSH_AIN2_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_MEDIUM;
-  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
-
-  /*Configure GPIO pins : MOTOR_AIN1_Pin MOTOR_AIN2_Pin */
-  GPIO_InitStruct.Pin = MOTOR_AIN1_Pin|MOTOR_AIN2_Pin;
+  /*Configure GPIO pins : BRUSH_PWMA_Pin BRUSH_PWMB_Pin MOTOR_AIN1_Pin MOTOR_AIN2_Pin */
+  GPIO_InitStruct.Pin = BRUSH_PWMA_Pin|BRUSH_PWMB_Pin|MOTOR_AIN1_Pin|MOTOR_AIN2_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_MEDIUM;

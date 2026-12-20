@@ -292,6 +292,14 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 	HCSR04_EXTI_Callback(GPIO_Pin); // 双路超声波 ECHO 双边沿外部中断回调
 }
 
+void HAL_TIM_OC_DelayElapsedCallback(TIM_HandleTypeDef *htim)
+{
+	if (htim->Instance == TIM4)
+	{
+		BRUSH_TIM_OC_Callback(htim); // TIM4 输出比较中断：生成 PA1/PA2 两路 50Hz 舵机 PWM
+	}
+}
+
 /* USER CODE END 4 */
 
 /**

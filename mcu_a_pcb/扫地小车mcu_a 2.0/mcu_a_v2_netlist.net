@@ -1,0 +1,994 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+U1
+FOOTPRINT
+CONN-TH_L53.3-W22.9_STM32F103C8T6-CARD
+PARTTYPE
+LCKFB-DKX-STM32F103C8T6
+DESCRIPTION
+搭载Contex M3内核,程序存储容量64KB,RAM总容量20KB,最高72MHz主频,提供高效的计算能力和稳定的运行环境。
+Component Kind
+Standard
+Footprint
+CONN-TH_L53.3-W22.9_STM32F103C8T6-CARD
+Designator
+U1
+3D Model Title
+CONN-TH_L53.3-W22.9_STM32F103C8T6-CARD
+LCSC Part Name
+立创·地阔星-STM32F103C8T6开发板
+Supplier Part
+C22396880
+Manufacturer
+立创开发板
+Manufacturer Part
+LCKFB-DKX-STM32F103C8T6
+Supplier Footprint
+-
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/LCKFB-DKX-STM32F103C8T6/24005615.html
+Supplier
+LCSC
+Add into BOM
+yes
+Name
+LCKFB-DKX-STM32F103C8T6
+Description
+搭载Contex M3内核,程序存储容量64KB,RAM总容量20KB,最高72MHz主频,提供高效的计算能力和稳定的运行环境。
+Unique ID
+gge1
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I2
+Device
+LCKFB-DKX-STM32F103C8T6
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+H1
+FOOTPRINT
+HDR-TH_8P-P2.54-V-F-1
+PARTTYPE
+HDR-F_2.54_1x8P
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+HDR-TH_8P-P2.54-V-F-1
+Designator
+H1
+Add into BOM
+yes
+Supplier Part
+C27438
+Supplier Footprint
+插件
+3D Model Title
+HDR-F-2.54_1x8
+Description
+
+Name
+TB6612_01
+Unique ID
+gge2
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I3
+Device
+HDR-F_2.54_1x8P
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+H2
+FOOTPRINT
+HDR-TH_8P-P2.54-V-F-1
+PARTTYPE
+HDR-F_2.54_1x8P
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+HDR-TH_8P-P2.54-V-F-1
+Designator
+H2
+Add into BOM
+yes
+Supplier Part
+C27438
+Supplier Footprint
+插件
+3D Model Title
+HDR-F-2.54_1x8
+Description
+
+Name
+TB6612_01
+Unique ID
+gge3
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I4
+Device
+HDR-F_2.54_1x8P
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+H5
+FOOTPRINT
+HDR-TH_8P-P2.54-V-F-1
+PARTTYPE
+HDR-F_2.54_1x8P
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+HDR-TH_8P-P2.54-V-F-1
+Designator
+H5
+Add into BOM
+yes
+Supplier Part
+C27438
+Supplier Footprint
+插件
+3D Model Title
+HDR-F-2.54_1x8
+Description
+
+Name
+MPU6050
+Unique ID
+gge4
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I7
+Device
+HDR-F_2.54_1x8P
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+U2
+FOOTPRINT
+OLED-TH_L27.8-W27.2-P2.54_C9900033791
+PARTTYPE
+HS96L03W2C03
+DESCRIPTION
+主控芯片:SSD1315芯片;接口类型:I2C;尺寸(inch):0.96;像素分辨率:128x64;
+Component Kind
+Standard
+Footprint
+OLED-TH_L27.8-W27.2-P2.54_C9900033791
+Designator
+U2
+3D Model Title
+OLED-TH_L27.8-W27.2-P2.54_C9900033791
+LCSC Part Name
+0.96寸OLED显示屏窄白光IIC
+Supplier Part
+C5248080
+Manufacturer
+HS(汉昇)
+Manufacturer Part
+HS96L03W2C03
+Supplier Footprint
+-
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/HS96L03W2C03/5960631.html
+Supplier
+LCSC
+Add into BOM
+yes
+Controller Type
+SSD1315芯片
+Interface
+I2C
+Size
+0.96
+Dot Pixels
+128x64
+Operating Temperature
+-40℃~+70℃
+Type of Drive
+无源(PMOLED)
+Display Range
+21.744x10.864mm
+Display Color
+白色
+Luminance
+180cd/m2
+Function
+-
+Quiescent Current
+-
+Name
+HS96L03W2C03
+Description
+主控芯片:SSD1315芯片;接口类型:I2C;尺寸(inch):0.96;像素分辨率:128x64;
+Unique ID
+gge6
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I9
+Device
+HS96L03W2C03
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+CN1
+FOOTPRINT
+CONN-TH_AXH-6A-11
+PARTTYPE
+LAIL-PHC2.54-6P-01-XH-L
+DESCRIPTION
+插针结构:1x6P;间距:2.54mm;安装方式:直插;参考系列:XH;总PIN数:6P;排数:1;每排PIN数:6;额定电流:3A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;
+Component Kind
+Standard
+Footprint
+CONN-TH_AXH-6A-11
+Designator
+CN1
+3D Model Title
+CONN-TH_AXH-6A-11
+LCSC Part Name
+1x6P 间距:2.54mm 直插 系列:XH
+Supplier Part
+C54905977
+Manufacturer
+LAILAN(莱联)
+Manufacturer Part
+LAIL-PHC2.54-6P-01-XH-L
+Supplier Footprint
+插件,P=2.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/LAIL-PHC2.54-6P-01-XH-L/58431104.html
+Supplier
+LCSC
+Add into BOM
+yes
+Pins Structure
+1x6P
+Pitch
+2.54mm
+Mounting Type
+直插
+Reference Series
+XH
+Number of Pins
+6P
+Number of Rows
+1
+Number of PINs Per Row
+6
+Current Rating
+3A
+Contact Material
+黄铜
+Contact Plating
+锡
+Operating Temperature
+-25℃~+85℃
+Voltage Rating
+250V
+Plastic Material
+PA66
+Flame Retardant Rating
+UL94V-0
+Color
+白色
+Z-Height of the Board
+7.1mm
+X-Length of Bottom Edge on Board (Spacing Line)
+17.5mm
+Y-Width of Bottom Edge on Board
+5.8mm
+Name
+LAIL-PHC2.54-6P-01-XH-L
+Description
+插针结构:1x6P;间距:2.54mm;安装方式:直插;参考系列:XH;总PIN数:6P;排数:1;每排PIN数:6;额定电流:3A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;
+Unique ID
+gge7
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I10
+Comment
+MOTOR
+Device
+LAIL-PHC2.54-6P-01-XH-L
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+CN2
+FOOTPRINT
+CONN-TH_AXH-6A-11
+PARTTYPE
+LAIL-PHC2.54-6P-01-XH-L
+DESCRIPTION
+插针结构:1x6P;间距:2.54mm;安装方式:直插;参考系列:XH;总PIN数:6P;排数:1;每排PIN数:6;额定电流:3A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;
+Component Kind
+Standard
+Footprint
+CONN-TH_AXH-6A-11
+Designator
+CN2
+3D Model Title
+CONN-TH_AXH-6A-11
+LCSC Part Name
+1x6P 间距:2.54mm 直插 系列:XH
+Supplier Part
+C54905977
+Manufacturer
+LAILAN(莱联)
+Manufacturer Part
+LAIL-PHC2.54-6P-01-XH-L
+Supplier Footprint
+插件,P=2.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/LAIL-PHC2.54-6P-01-XH-L/58431104.html
+Supplier
+LCSC
+Add into BOM
+yes
+Pins Structure
+1x6P
+Pitch
+2.54mm
+Mounting Type
+直插
+Reference Series
+XH
+Number of Pins
+6P
+Number of Rows
+1
+Number of PINs Per Row
+6
+Current Rating
+3A
+Contact Material
+黄铜
+Contact Plating
+锡
+Operating Temperature
+-25℃~+85℃
+Voltage Rating
+250V
+Plastic Material
+PA66
+Flame Retardant Rating
+UL94V-0
+Color
+白色
+Z-Height of the Board
+7.1mm
+X-Length of Bottom Edge on Board (Spacing Line)
+17.5mm
+Y-Width of Bottom Edge on Board
+5.8mm
+Name
+LAIL-PHC2.54-6P-01-XH-L
+Description
+插针结构:1x6P;间距:2.54mm;安装方式:直插;参考系列:XH;总PIN数:6P;排数:1;每排PIN数:6;额定电流:3A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;
+Unique ID
+gge8
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I11
+Comment
+MOTOR
+Device
+LAIL-PHC2.54-6P-01-XH-L
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+U3
+FOOTPRINT
+HDR-TH_HC-PM254-8.5H-1X6PW
+PARTTYPE
+HC-PM254-8.5H-1x6PW
+DESCRIPTION
+插孔结构:1x6P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:弯插;排数:单排;总孔位数:6P;额定电流:3A;额定电压:-;插孔方向:侧面;塑高:2.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;
+Component Kind
+Standard
+Footprint
+HDR-TH_HC-PM254-8.5H-1X6PW
+Designator
+U3
+3D Model Title
+HDR-TH_HC-PM254-8.5H-1X6PW
+LCSC Part Name
+间距2.54mm 1x6Pin 弯插 PC3.2 PB10.2 H8.5
+Supplier Part
+C22436147
+Manufacturer
+HC(虹成电子)
+Manufacturer Part
+HC-PM254-8.5H-1x6PW
+Supplier Footprint
+弯插,P=2.54mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/HC-PM254-8.5H-1x6PW/24066823.html
+Supplier
+LCSC
+Add into BOM
+yes
+Holes Structure
+1x6P
+Pitch
+2.54mm
+Row Spacing
+-
+Circular Hole / Square Hole
+方孔
+Mounting Type
+弯插
+Number of Rows
+单排
+Number of Positions
+6P
+Current Rating
+3A
+Voltage Rating (Max)
+-
+Holes Direction
+侧面
+Insulation Height
+2.5mm
+Contact Material
+黄铜
+Contact Plating
+金
+Operating Temperature
+-40℃~+105℃
+Supplementary Features
+-
+PIN Length
+3mm
+Name
+HC-PM254-8.5H-1x6PW
+Description
+插孔结构:1x6P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:弯插;排数:单排;总孔位数:6P;额定电流:3A;额定电压:-;插孔方向:侧面;塑高:2.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;
+Unique ID
+gge13
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I20
+Comment
+VL53L1X
+Device
+HC-PM254-8.5H-1x6PW
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+H6
+FOOTPRINT
+HDR-TH_2P-P2.54-V-M-1
+PARTTYPE
+HDR-M_2.54_1x2P
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+HDR-TH_2P-P2.54-V-M-1
+Designator
+H6
+Add into BOM
+yes
+Supplier Part
+C124375
+Supplier Footprint
+插件
+Name
+USART3
+3D Model Title
+HDR-M-2.54_1x2
+Description
+
+Unique ID
+gge11_0
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I57
+Device
+HDR-M_2.54_1x2P
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+H13
+FOOTPRINT
+HDR-TH_4P-P2.54-V-M
+PARTTYPE
+HDR-M_2.54_1x4P
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+HDR-TH_4P-P2.54-V-M
+Designator
+H13
+3D Model Title
+HDR-TH_4P-P2.54-M-LI-1X4P
+Add into BOM
+yes
+Supplier Part
+C492403
+Supplier Footprint
+插件
+Description
+
+Name
+
+Unique ID
+gge14
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I130
+Device
+HDR-M_2.54_1x4P
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+H7
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M
+PARTTYPE
+HDR-M_2.54_1x3P
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+HDR-TH_3P-P2.54-V-M
+Designator
+H7
+Name
+BRUSH_01
+Add into BOM
+yes
+3D Model Title
+HDR-TH_3P-P2.54-M-LI-1X3P
+Supplier Part
+C2937625
+Supplier Footprint
+插件
+Description
+
+Unique ID
+gge15
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I135
+Device
+HDR-M_2.54_1x3P
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+H8
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M
+PARTTYPE
+HDR-M_2.54_1x3P
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+HDR-TH_3P-P2.54-V-M
+Designator
+H8
+Name
+BRUSH_02
+Add into BOM
+yes
+3D Model Title
+HDR-TH_3P-P2.54-M-LI-1X3P
+Supplier Part
+C2937625
+Supplier Footprint
+插件
+Description
+
+Unique ID
+gge16
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I136
+Device
+HDR-M_2.54_1x3P
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+H9
+FOOTPRINT
+HDR-TH_4P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x4P
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+HDR-TH_4P-P2.54-V-F
+Designator
+H9
+Add into BOM
+yes
+Supplier Part
+C2718488
+Supplier Footprint
+插件
+3D Model Title
+HDR-TH_4P-P2.54-V-F
+Description
+
+Name
+HCSR04_1
+Unique ID
+gge17
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I137
+Device
+HDR-F_2.54_1x4P
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+H10
+FOOTPRINT
+HDR-TH_4P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x4P
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+HDR-TH_4P-P2.54-V-F
+Designator
+H10
+Add into BOM
+yes
+Supplier Part
+C2718488
+Supplier Footprint
+插件
+3D Model Title
+HDR-TH_4P-P2.54-V-F
+Description
+
+Name
+HCSR04_2
+Unique ID
+gge18
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I138
+Device
+HDR-F_2.54_1x4P
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+(
+PB12 
+U1-1 LCKFB-DKX-STM32F103C8T6-1 Passive 
+H10-2 HDR-F_2.54_1x4P-2 Passive 
+)
+(
+PB13 
+U1-2 LCKFB-DKX-STM32F103C8T6-2 Passive 
+H10-3 HDR-F_2.54_1x4P-3 Passive 
+)
+(
+PA8 
+U1-5 LCKFB-DKX-STM32F103C8T6-5 Passive 
+CN1-4 LAIL-PHC2.54-6P-01-XH-L-4 Passive 
+)
+(
+PA9 
+U1-6 LCKFB-DKX-STM32F103C8T6-6 Passive 
+CN1-3 LAIL-PHC2.54-6P-01-XH-L-3 Passive 
+)
+(
+PA10 
+U1-7 LCKFB-DKX-STM32F103C8T6-7 Passive 
+U3-3 HC-PM254-8.5H-1x6PW-3 Passive 
+)
+(
+PA11 
+U1-8 LCKFB-DKX-STM32F103C8T6-8 Passive 
+U3-4 HC-PM254-8.5H-1x6PW-4 Passive 
+)
+(
+PA12 
+U1-9 LCKFB-DKX-STM32F103C8T6-9 Passive 
+U3-6 HC-PM254-8.5H-1x6PW-6 Passive 
+)
+(
+PB4 
+U1-12 LCKFB-DKX-STM32F103C8T6-12 Passive 
+H9-2 HDR-F_2.54_1x4P-2 Passive 
+)
+(
+PB5 
+U1-13 LCKFB-DKX-STM32F103C8T6-13 Passive 
+H9-3 HDR-F_2.54_1x4P-3 Passive 
+)
+(
+PB6 
+U1-14 LCKFB-DKX-STM32F103C8T6-14 Passive 
+H5-3 HDR-F_2.54_1x8P-3 Passive 
+)
+(
+PB7 
+U1-15 LCKFB-DKX-STM32F103C8T6-15 Passive 
+H5-4 HDR-F_2.54_1x8P-4 Passive 
+)
+(
+PB8 
+U1-16 LCKFB-DKX-STM32F103C8T6-16 Passive 
+U2-3 HS96L03W2C03-3 Passive 
+)
+(
+PB9 
+U1-17 LCKFB-DKX-STM32F103C8T6-17 Passive 
+U2-4 HS96L03W2C03-4 Passive 
+)
+(
+3V3 
+U1-20 LCKFB-DKX-STM32F103C8T6-20 Passive 
+H1-2 HDR-F_2.54_1x8P-2 Passive 
+H2-4 HDR-F_2.54_1x8P-4 Passive 
+H5-1 HDR-F_2.54_1x8P-1 Passive 
+U2-2 HS96L03W2C03-2 Passive 
+CN1-2 LAIL-PHC2.54-6P-01-XH-L-2 Passive 
+CN2-2 LAIL-PHC2.54-6P-01-XH-L-2 Passive 
+U3-1 HC-PM254-8.5H-1x6PW-1 Passive 
+H13-3 HDR-M_2.54_1x4P-3 Passive 
+)
+(
+PA0 
+U1-25 LCKFB-DKX-STM32F103C8T6-25 Passive 
+H2-1 HDR-F_2.54_1x8P-1 Passive 
+)
+(
+PA1 
+U1-26 LCKFB-DKX-STM32F103C8T6-26 Passive 
+H7-3 HDR-M_2.54_1x3P-3 Passive 
+)
+(
+PA2 
+U1-27 LCKFB-DKX-STM32F103C8T6-27 Passive 
+H8-3 HDR-M_2.54_1x3P-3 Passive 
+)
+(
+PA3 
+U1-28 LCKFB-DKX-STM32F103C8T6-28 Passive 
+H2-7 HDR-F_2.54_1x8P-7 Passive 
+)
+(
+PA4 
+U1-29 LCKFB-DKX-STM32F103C8T6-29 Passive 
+H2-3 HDR-F_2.54_1x8P-3 Passive 
+)
+(
+PA5 
+U1-30 LCKFB-DKX-STM32F103C8T6-30 Passive 
+H2-2 HDR-F_2.54_1x8P-2 Passive 
+)
+(
+PA6 
+U1-31 LCKFB-DKX-STM32F103C8T6-31 Passive 
+CN2-4 LAIL-PHC2.54-6P-01-XH-L-4 Passive 
+)
+(
+PA7 
+U1-32 LCKFB-DKX-STM32F103C8T6-32 Passive 
+CN2-3 LAIL-PHC2.54-6P-01-XH-L-3 Passive 
+)
+(
+PB0 
+U1-33 LCKFB-DKX-STM32F103C8T6-33 Passive 
+H2-5 HDR-F_2.54_1x8P-5 Passive 
+)
+(
+PB1 
+U1-34 LCKFB-DKX-STM32F103C8T6-34 Passive 
+H2-6 HDR-F_2.54_1x8P-6 Passive 
+)
+(
+PB10 
+U1-35 LCKFB-DKX-STM32F103C8T6-35 Passive 
+H6-1 HDR-M_2.54_1x2P-1 Passive 
+)
+(
+PB11 
+U1-36 LCKFB-DKX-STM32F103C8T6-36 Passive 
+H6-2 HDR-M_2.54_1x2P-2 Passive 
+)
+(
+GND 
+U1-40 LCKFB-DKX-STM32F103C8T6-40 Passive 
+H1-3 HDR-F_2.54_1x8P-3 Passive 
+H5-2 HDR-F_2.54_1x8P-2 Passive 
+U2-1 HS96L03W2C03-1 Passive 
+CN1-5 LAIL-PHC2.54-6P-01-XH-L-5 Passive 
+CN2-5 LAIL-PHC2.54-6P-01-XH-L-5 Passive 
+U3-2 HC-PM254-8.5H-1x6PW-2 Passive 
+H13-4 HDR-M_2.54_1x4P-4 Passive 
+H7-1 HDR-M_2.54_1x3P-1 Passive 
+H8-1 HDR-M_2.54_1x3P-1 Passive 
+H9-4 HDR-F_2.54_1x4P-4 Passive 
+H10-4 HDR-F_2.54_1x4P-4 Passive 
+)
+(
+VM 
+H1-1 HDR-F_2.54_1x8P-1 Passive 
+H13-1 HDR-M_2.54_1x4P-1 Passive 
+)
+(
+AM1 
+H1-4 HDR-F_2.54_1x8P-4 Passive 
+CN1-6 LAIL-PHC2.54-6P-01-XH-L-6 Passive 
+)
+(
+AM2 
+H1-5 HDR-F_2.54_1x8P-5 Passive 
+CN1-1 LAIL-PHC2.54-6P-01-XH-L-1 Passive 
+)
+(
+BM2 
+H1-6 HDR-F_2.54_1x8P-6 Passive 
+CN2-1 LAIL-PHC2.54-6P-01-XH-L-1 Passive 
+)
+(
+BM1 
+H1-7 HDR-F_2.54_1x8P-7 Passive 
+CN2-6 LAIL-PHC2.54-6P-01-XH-L-6 Passive 
+)
+(
+5V 
+H13-2 HDR-M_2.54_1x4P-2 Passive 
+H7-2 HDR-M_2.54_1x3P-2 Passive 
+H8-2 HDR-M_2.54_1x3P-2 Passive 
+H9-1 HDR-F_2.54_1x4P-1 Passive 
+H10-1 HDR-F_2.54_1x4P-1 Passive 
+)

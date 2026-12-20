@@ -129,9 +129,11 @@ void HCSR04_Init(void)
     last_trig_tick_ms = HAL_GetTick();
     next_trig_id = 0;
 
-    /* 启动 TIM4 作为 1us 自由运行微秒时钟（Prescaler = 72-1, Period = 65535） */
-    __HAL_TIM_SET_COUNTER(&HCSR04_TIM, 0);
-    HAL_TIM_Base_Start(&HCSR04_TIM);
+    /* 启动 TIM4 作为 1us 自由运行微秒时钟（若已被 BRUSH_Init 启动则不要清零 CNT，避免打乱舵机比较时序） */
+    if ((HCSR04_TIM.Instance->CR1 & TIM_CR1_CEN) == 0U) {
+        __HAL_TIM_SET_COUNTER(&HCSR04_TIM, 0);
+        HAL_TIM_Base_Start(&HCSR04_TIM);
+    }
 }
 
 /* 在 HAL_GPIO_EXTI_Callback 中调用：仅做纯整数时间戳捕获，耗时 < 1us */

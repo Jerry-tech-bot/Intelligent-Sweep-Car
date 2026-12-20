@@ -1,0 +1,784 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+U1
+FOOTPRINT
+CONN-TH_L53.3-W22.9_STM32F103C8T6-CARD
+PARTTYPE
+LCKFB-DKX-STM32F103C8T6
+DESCRIPTION
+搭载Contex M3内核,程序存储容量64KB,RAM总容量20KB,最高72MHz主频,提供高效的计算能力和稳定的运行环境。
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+LCKFB-DKX-STM32F103C8T6
+PCB Layer
+Default
+Symbol
+LCKFB-DKX-STM32F103C8T6
+Designator
+U1
+Unique ID
+gge1
+LCSC Part Name
+立创·地阔星-STM32F103C8T6开发板
+Supplier Part
+C22396880
+Manufacturer
+立创开发板
+Manufacturer Part
+LCKFB-DKX-STM32F103C8T6
+Supplier Footprint
+-
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/LCKFB-DKX-STM32F103C8T6/24005615.html
+Supplier
+LCSC
+3D Model Title
+CONN-TH_L53.3-W22.9_STM32F103C8T6-CARD
+Name
+LCKFB-DKX-STM32F103C8T6
+Description
+搭载Contex M3内核,程序存储容量64KB,RAM总容量20KB,最高72MHz主频,提供高效的计算能力和稳定的运行环境。
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+J1
+FOOTPRINT
+HDR-TH_20P-P2.54-V-M-1
+PARTTYPE
+HDR-M_2.54_1x20P
+DESCRIPTION
+间距:2.54mm;总PIN位数:20;排数:1;插针结构:-;行距:-;安装类型:直插;圆针/方针:-;额定电流:-;额定电压:-;配合针长度:-;塑高:-;触头材质:黄铜;触头镀层:-;颜色:黑色;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+J1
+Device
+HDR-M_2.54_1x20P
+PCB Layer
+Default
+Symbol
+HDR_2.54-1x20P
+Unique ID
+gge2
+Supplier Part
+C50981
+Supplier Footprint
+插件
+3D Model Title
+HDR-M-2.54_1x20
+Name
+SPARE_TOP_20P
+Description
+间距:2.54mm;总PIN位数:20;排数:1;插针结构:-;行距:-;安装类型:直插;圆针/方针:-;额定电流:-;额定电压:-;配合针长度:-;塑高:-;触头材质:黄铜;触头镀层:-;颜色:黑色;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+J2
+FOOTPRINT
+HDR-TH_20P-P2.54-V-M-1
+PARTTYPE
+HDR-M_2.54_1x20P
+DESCRIPTION
+间距:2.54mm;总PIN位数:20;排数:1;插针结构:-;行距:-;安装类型:直插;圆针/方针:-;额定电流:-;额定电压:-;配合针长度:-;塑高:-;触头材质:黄铜;触头镀层:-;颜色:黑色;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+J2
+Device
+HDR-M_2.54_1x20P
+PCB Layer
+Default
+Symbol
+HDR_2.54-1x20P
+Unique ID
+gge3
+Supplier Part
+C50981
+Supplier Footprint
+插件
+3D Model Title
+HDR-M-2.54_1x20
+Name
+SPARE_BOT_20P
+Description
+间距:2.54mm;总PIN位数:20;排数:1;插针结构:-;行距:-;安装类型:直插;圆针/方针:-;额定电流:-;额定电压:-;配合针长度:-;塑高:-;触头材质:黄铜;触头镀层:-;颜色:黑色;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+H1
+FOOTPRINT
+HDR-TH_8P-P2.54-V-F-1
+PARTTYPE
+HDR-F_2.54_1x8P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x8P
+PCB Layer
+Default
+Symbol
+Header-Female-2.54_1x8
+Designator
+H1
+Unique ID
+gge4
+Supplier Part
+C27438
+Supplier Footprint
+插件
+3D Model Title
+HDR-F-2.54_1x8
+Name
+1.8_RGB_TFT
+Description
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+H2
+FOOTPRINT
+HDR-TH_8P-P2.54-V-F-1
+PARTTYPE
+HDR-F_2.54_1x8P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x8P
+PCB Layer
+Default
+Symbol
+Header-Female-2.54_1x8
+Designator
+H2
+Unique ID
+gge5
+Supplier Part
+C27438
+Supplier Footprint
+插件
+3D Model Title
+HDR-F-2.54_1x8
+Name
+RC522_RFID
+Description
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+H3
+FOOTPRINT
+HDR-TH_8P-P2.54-V-F-R2-C4-S2.54-1
+PARTTYPE
+HDR-F_2.54_2x4
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+H3
+Device
+HDR-F_2.54_2x4
+PCB Layer
+Default
+Symbol
+HDR-F-2.54_2x4
+Unique ID
+gge6
+Supplier Part
+C92271
+Supplier Footprint
+插件
+3D Model Title
+HDR2.54-F-LI-2X4P
+Name
+ESP-01S
+Description
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+
+Supplier
+
+
+*
+]
+[
+DESIGNATOR
+H4
+FOOTPRINT
+HDR-TH_3P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x3P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x3P
+PCB Layer
+Default
+Symbol
+PM254V-11-03-H85
+Designator
+H4
+Unique ID
+gge7
+Supplier Part
+C541850
+Supplier Footprint
+插件
+3D Model Title
+HDR2.54-F-LI-1X3P
+Name
+DHT11
+Description
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+H5
+FOOTPRINT
+HDR-TH_4P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x4P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x4P
+PCB Layer
+Default
+Symbol
+2.54-1*4P母
+Designator
+H5
+Unique ID
+gge8
+Supplier Part
+C2718488
+Supplier Footprint
+插件
+3D Model Title
+HDR-TH_4P-P2.54-V-F
+Name
+MQ-2
+Description
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+H6
+FOOTPRINT
+HDR-TH_3P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x3P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x3P
+PCB Layer
+Default
+Symbol
+PM254V-11-03-H85
+Designator
+H6
+Unique ID
+gge9
+Supplier Part
+C541850
+Supplier Footprint
+插件
+3D Model Title
+HDR2.54-F-LI-1X3P
+Name
+BUZZER_5V
+Description
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+H7
+FOOTPRINT
+HDR-TH_2P-P2.54-V-M-1
+PARTTYPE
+HDR-M_2.54_1x2P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-M_2.54_1x2P
+PCB Layer
+Default
+Symbol
+210S-1*2P L=11.6MMGold-plated black
+Designator
+H7
+Unique ID
+gge10
+Supplier Part
+C124375
+Supplier Footprint
+插件
+Name
+UART2_MCU_A
+3D Model Title
+HDR-M-2.54_1x2
+Description
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+H8
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M
+PARTTYPE
+HDR-M_2.54_1x3P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-M_2.54_1x3P
+PCB Layer
+Default
+Symbol
+HDR-M_2.54_1x3P
+Designator
+H8
+Unique ID
+gge11
+Name
+K230_UART3
+3D Model Title
+HDR-TH_3P-P2.54-M-LI-1X3P
+Supplier Part
+C2937625
+Supplier Footprint
+插件
+Description
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+H9
+FOOTPRINT
+HDR-TH_3P-P2.54-V-M
+PARTTYPE
+HDR-M_2.54_1x3P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-M_2.54_1x3P
+PCB Layer
+Default
+Symbol
+HDR-M_2.54_1x3P
+Designator
+H9
+Unique ID
+gge12
+Name
+POWER_IN
+3D Model Title
+HDR-TH_3P-P2.54-M-LI-1X3P
+Supplier Part
+C2937625
+Supplier Footprint
+插件
+Description
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+
+Supplier
+
+
+*
+]
+(
+PB12 
+U1-1 LCKFB-DKX-STM32F103C8T6-PB12 Passive 
+J2-1 HDR-M_2.54_1x20P-1 Input   
+H1-7 HDR-F_2.54_1x8P-7 Passive 
+)
+(
+PB13 
+U1-2 LCKFB-DKX-STM32F103C8T6-PB13 Passive 
+J2-2 HDR-M_2.54_1x20P-2 Input   
+H1-3 HDR-F_2.54_1x8P-3 Passive 
+)
+(
+PB14 
+U1-3 LCKFB-DKX-STM32F103C8T6-PB14 Passive 
+J2-3 HDR-M_2.54_1x20P-3 Input   
+H1-8 HDR-F_2.54_1x8P-8 Passive 
+)
+(
+PB15 
+U1-4 LCKFB-DKX-STM32F103C8T6-PB15 Passive 
+J2-4 HDR-M_2.54_1x20P-4 Input   
+H1-4 HDR-F_2.54_1x8P-4 Passive 
+)
+(
+PA8 
+U1-5 LCKFB-DKX-STM32F103C8T6-PA8 Passive 
+J2-5 HDR-M_2.54_1x20P-5 Input   
+)
+(
+PA9 
+U1-6 LCKFB-DKX-STM32F103C8T6-PA9 Passive 
+J2-6 HDR-M_2.54_1x20P-6 Input   
+H3-1 HDR-F_2.54_2x4-1 Input   
+)
+(
+PA10 
+U1-7 LCKFB-DKX-STM32F103C8T6-PA10 Passive 
+J2-7 HDR-M_2.54_1x20P-7 Input   
+H3-8 HDR-F_2.54_2x4-8 Input   
+)
+(
+PA11 
+U1-8 LCKFB-DKX-STM32F103C8T6-PA11 Passive 
+J2-8 HDR-M_2.54_1x20P-8 Input   
+)
+(
+PA12 
+U1-9 LCKFB-DKX-STM32F103C8T6-PA12 Passive 
+J2-9 HDR-M_2.54_1x20P-9 Input   
+)
+(
+PA15 
+U1-10 LCKFB-DKX-STM32F103C8T6-PA15 Passive 
+J2-10 HDR-M_2.54_1x20P-10 Input   
+)
+(
+PB3 
+U1-11 LCKFB-DKX-STM32F103C8T6-PB3 Passive 
+J2-11 HDR-M_2.54_1x20P-11 Input   
+)
+(
+PB4 
+U1-12 LCKFB-DKX-STM32F103C8T6-PB4 Passive 
+J2-12 HDR-M_2.54_1x20P-12 Input   
+)
+(
+PB5 
+U1-13 LCKFB-DKX-STM32F103C8T6-PB5 Passive 
+J2-13 HDR-M_2.54_1x20P-13 Input   
+)
+(
+PB6 
+U1-14 LCKFB-DKX-STM32F103C8T6-PB6 Passive 
+J2-14 HDR-M_2.54_1x20P-14 Input   
+H1-5 HDR-F_2.54_1x8P-5 Passive 
+)
+(
+PB7 
+U1-15 LCKFB-DKX-STM32F103C8T6-PB7 Passive 
+J2-15 HDR-M_2.54_1x20P-15 Input   
+H1-6 HDR-F_2.54_1x8P-6 Passive 
+)
+(
+PB8 
+U1-16 LCKFB-DKX-STM32F103C8T6-PB8 Passive 
+J2-16 HDR-M_2.54_1x20P-16 Input   
+)
+(
+PB9 
+U1-17 LCKFB-DKX-STM32F103C8T6-PB9 Passive 
+J2-17 HDR-M_2.54_1x20P-17 Input   
+)
+(
+MCU_5V 
+U1-18 LCKFB-DKX-STM32F103C8T6-+5V Passive 
+J2-18 HDR-M_2.54_1x20P-18 Input   
+)
+(
+GND 
+U1-19 LCKFB-DKX-STM32F103C8T6-GND Passive 
+U1-39 LCKFB-DKX-STM32F103C8T6-GND Passive 
+U1-40 LCKFB-DKX-STM32F103C8T6-GND Passive 
+J1-1 HDR-M_2.54_1x20P-1 Input   
+J1-2 HDR-M_2.54_1x20P-2 Input   
+J2-19 HDR-M_2.54_1x20P-19 Input   
+H1-1 HDR-F_2.54_1x8P-1 Passive 
+H2-6 HDR-F_2.54_1x8P-6 Passive 
+H3-7 HDR-F_2.54_2x4-7 Input   
+H4-3 HDR-F_2.54_1x3P-3 Passive 
+H5-3 HDR-F_2.54_1x4P-3 Passive 
+H6-3 HDR-F_2.54_1x3P-3 Passive 
+H8-3 HDR-M_2.54_1x3P-3 Input   
+H9-3 HDR-M_2.54_1x3P-3 Input   
+)
+(
+3V3 
+U1-20 LCKFB-DKX-STM32F103C8T6-+3.3V Passive 
+U1-38 LCKFB-DKX-STM32F103C8T6-+3.3V Passive 
+J1-3 HDR-M_2.54_1x20P-3 Input   
+J2-20 HDR-M_2.54_1x20P-20 Input   
+H1-2 HDR-F_2.54_1x8P-2 Passive 
+H2-8 HDR-F_2.54_1x8P-8 Passive 
+H3-2 HDR-F_2.54_2x4-2 Input   
+H3-6 HDR-F_2.54_2x4-6 Input   
+H4-2 HDR-F_2.54_1x3P-2 Passive 
+H9-2 HDR-M_2.54_1x3P-2 Input   
+)
+(
+VBAT 
+U1-21 LCKFB-DKX-STM32F103C8T6-VBAT Passive 
+J1-20 HDR-M_2.54_1x20P-20 Input   
+)
+(
+PC13 
+U1-22 LCKFB-DKX-STM32F103C8T6-PC13 Passive 
+J1-19 HDR-M_2.54_1x20P-19 Input   
+H2-7 HDR-F_2.54_1x8P-7 Passive 
+)
+(
+PC14 
+U1-23 LCKFB-DKX-STM32F103C8T6-PC14 Passive 
+J1-18 HDR-M_2.54_1x20P-18 Input   
+H2-1 HDR-F_2.54_1x8P-1 Passive 
+)
+(
+PC15 
+U1-24 LCKFB-DKX-STM32F103C8T6-PC15 Passive 
+J1-17 HDR-M_2.54_1x20P-17 Input   
+)
+(
+PA0 
+U1-25 LCKFB-DKX-STM32F103C8T6-PA0 Passive 
+J1-16 HDR-M_2.54_1x20P-16 Input   
+H5-1 HDR-F_2.54_1x4P-1 Passive 
+)
+(
+PA1 
+U1-26 LCKFB-DKX-STM32F103C8T6-PA1 Passive 
+J1-15 HDR-M_2.54_1x20P-15 Input   
+)
+(
+PA2 
+U1-27 LCKFB-DKX-STM32F103C8T6-PA2 Passive 
+J1-14 HDR-M_2.54_1x20P-14 Input   
+H7-1 HDR-M_2.54_1x2P-1 Passive 
+)
+(
+PA3 
+U1-28 LCKFB-DKX-STM32F103C8T6-PA3 Passive 
+J1-13 HDR-M_2.54_1x20P-13 Input   
+H7-2 HDR-M_2.54_1x2P-2 Passive 
+)
+(
+PA4 
+U1-29 LCKFB-DKX-STM32F103C8T6-PA4 Passive 
+J1-12 HDR-M_2.54_1x20P-12 Input   
+)
+(
+PA5 
+U1-30 LCKFB-DKX-STM32F103C8T6-PA5 Passive 
+J1-11 HDR-M_2.54_1x20P-11 Input   
+H2-2 HDR-F_2.54_1x8P-2 Passive 
+)
+(
+PA6 
+U1-31 LCKFB-DKX-STM32F103C8T6-PA6 Passive 
+J1-10 HDR-M_2.54_1x20P-10 Input   
+H2-4 HDR-F_2.54_1x8P-4 Passive 
+)
+(
+PA7 
+U1-32 LCKFB-DKX-STM32F103C8T6-PA7 Passive 
+J1-9 HDR-M_2.54_1x20P-9 Input   
+H2-3 HDR-F_2.54_1x8P-3 Passive 
+)
+(
+PB0 
+U1-33 LCKFB-DKX-STM32F103C8T6-PB0 Passive 
+J1-8 HDR-M_2.54_1x20P-8 Input   
+H4-1 HDR-F_2.54_1x3P-1 Passive 
+)
+(
+PB1 
+U1-34 LCKFB-DKX-STM32F103C8T6-PB1 Passive 
+J1-7 HDR-M_2.54_1x20P-7 Input   
+H6-2 HDR-F_2.54_1x3P-2 Passive 
+)
+(
+PB10 
+U1-35 LCKFB-DKX-STM32F103C8T6-PB10 Passive 
+J1-6 HDR-M_2.54_1x20P-6 Input   
+H8-1 HDR-M_2.54_1x3P-1 Input   
+)
+(
+PB11 
+U1-36 LCKFB-DKX-STM32F103C8T6-PB11 Passive 
+J1-5 HDR-M_2.54_1x20P-5 Input   
+H8-2 HDR-M_2.54_1x3P-2 Input   
+)
+(
+NRST 
+U1-37 LCKFB-DKX-STM32F103C8T6-RESET Passive 
+J1-4 HDR-M_2.54_1x20P-4 Input   
+)
+(
+5V 
+H5-4 HDR-F_2.54_1x4P-4 Passive 
+H6-1 HDR-F_2.54_1x3P-1 Passive 
+H9-1 HDR-M_2.54_1x3P-1 Input   
+)

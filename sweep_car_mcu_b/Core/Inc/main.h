@@ -77,6 +77,8 @@ void Error_Handler(void);
 #define RC522_MOSI_GPIO_Port GPIOA
 #define DHT11_S_Pin GPIO_PIN_0
 #define DHT11_S_GPIO_Port GPIOB
+#define BUZZER_Pin GPIO_PIN_1
+#define BUZZER_GPIO_Port GPIOB
 #define TFT_CS_Pin GPIO_PIN_12
 #define TFT_CS_GPIO_Port GPIOB
 #define TFT_SCL_Pin GPIO_PIN_13

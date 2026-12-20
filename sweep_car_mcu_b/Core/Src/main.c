@@ -267,6 +267,7 @@ int main(void)
   MX_SPI1_Init();
   MX_ADC1_Init();
   MX_USART2_UART_Init();
+  MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
   // ESP01S与MQTT模块初始化
   esp_status = ESP01S_Init();

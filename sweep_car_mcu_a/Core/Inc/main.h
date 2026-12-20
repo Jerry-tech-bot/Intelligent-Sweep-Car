@@ -70,10 +70,6 @@ void Error_Handler(void);
 #define ENCODER_E1_TIM htim1
 #define ENCODER_E1B_CHANNEL TIM_CHANNEL_2
 #define COMM_USART huart3
-#define BRUSH_AIN1_Pin GPIO_PIN_13
-#define BRUSH_AIN1_GPIO_Port GPIOC
-#define BRUSH_AIN2_Pin GPIO_PIN_14
-#define BRUSH_AIN2_GPIO_Port GPIOC
 #define MOTOR_PWMA_Pin GPIO_PIN_0
 #define MOTOR_PWMA_GPIO_Port GPIOA
 #define BRUSH_PWMA_Pin GPIO_PIN_1

@@ -1,0 +1,72 @@
+# ================================
+# Keil MDK-ARM (STM32) 编译与临时产物
+# ================================
+# 个人界面布局与调试配置（含用户名，如 *.uvguix.19920）
+*.uvguix.*
+DebugConfig/
+JLinkLog.txt
+
+# 编译输出目录
+**/MDK-ARM/sweep_car/
+**/MDK-ARM/sweep_car_mcu_b/
+**/MDK-ARM/RTE/
+Objects/
+Listings/
+
+# 中间文件、目标文件、固件与日志
+*.o
+*.d
+*.crf
+*.axf
+*.elf
+*.hex
+*.bin
+*.map
+*.htm
+*.lnp
+*.lst
+*.dep
+*.iex
+*.fed
+*.tra
+*.plg
+*.__i
+*.sct
+*.build_log.htm
+build_log.txt
+
+# ================================
+# STM32CubeMX 临时文件
+# ================================
+.mxproject
+*.mxproject
+*.bak
+
+# ================================
+# Python / K230 (CanMV)
+# ================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# ================================
+# 商家模块资料（本地查阅，不上传仓库）
+# ================================
+info/
+
+# ================================
+# 编辑器与系统垃圾文件
+# ================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+Desktop.ini
