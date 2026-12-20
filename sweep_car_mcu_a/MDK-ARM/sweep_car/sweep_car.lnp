@@ -33,6 +33,7 @@
 "sweep_car\oled.o"
 "sweep_car\oledfont.o"
 "sweep_car\system.o"
+"sweep_car\comm.o"
 "sweep_car\pid.o"
 "sweep_car\speed.o"
 "sweep_car\position.o"

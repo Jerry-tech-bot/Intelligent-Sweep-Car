@@ -1,0 +1,2 @@
+mcu_a -> mcu_b : 速度，里程，偏航角，0x0A，0x0D
+mcu_b -> mcu_a : 指令(FORWARD, BACKWARD, LEFT, RIGHT, STOP, START_SWEEP, STOP_SWEEP, )，0x0A，0x0D

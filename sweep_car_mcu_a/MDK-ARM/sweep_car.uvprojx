@@ -777,6 +777,16 @@
               <FileType>5</FileType>
               <FilePath>..\app\system.h</FilePath>
             </File>
+            <File>
+              <FileName>comm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\app\comm.c</FilePath>
+            </File>
+            <File>
+              <FileName>comm.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\app\comm.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

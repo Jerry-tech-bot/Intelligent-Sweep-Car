@@ -59,6 +59,10 @@ float ENCODER_GetRightSpeed(){
 	return Right_Speed;
 }
 
+float ENCODER_GetSpeed(){
+	return (Left_Speed + Right_Speed) / 2;
+}
+
 float ENCODER_GetLeftDistance(){
 	return Left_Distance;
 }

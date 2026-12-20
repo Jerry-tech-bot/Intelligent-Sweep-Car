@@ -34,6 +34,7 @@
 #include "mq2.h"
 #include "menu.h"
 #include "mqtt.h"
+#include "comm.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -59,7 +60,9 @@ ESP01S_Status_t esp_status;
 MQTT_Status_t   mqtt_status = MQTT_ERR_CONNECT;
 uint8_t         rx_data;
 char            mqtt_cmd[32] = {0}; // 最新接收到的控制指令
+uint8_t         mqtt_cmd_new = 0;   // 是否收到新的 MQTT 控制指令
 uint32_t        last_mqtt_ping_time;
+
 
 // DHT11变量
 float temperature;
@@ -139,13 +142,14 @@ void ESP01S_Test(void)
     {
       OLED_ShowString(1, 5, "MQTT Err", 12, 0);
     }
-
+		
     // 类似 ESP01S_ReadData 规范封装，内部自动处理协议解析、超时与缓冲区清理
     char ctrl_cmd[32] = {0};
     if (MQTT_ReadData(ctrl_cmd, sizeof(ctrl_cmd)) > 0)
     {
       strncpy(mqtt_cmd, ctrl_cmd, sizeof(mqtt_cmd) - 1);
       mqtt_cmd[sizeof(mqtt_cmd) - 1] = '\0';
+      mqtt_cmd_new = 1;
       OLED_ShowString(1, 7, "CMD:          ", 12, 0); // 先清空该行防重影
       OLED_ShowString(30, 7, ctrl_cmd, 12, 0);        // 实时显示收到的控制指令
     }
@@ -192,6 +196,18 @@ void MQ2_Test ( void )
 	mq2_ppm = MQ2_Get_PPM();
 }
 
+// 双机通信串口测试函数（仅在收到新 MQTT 指令时转发一次）
+void COMM_Test(){
+	if(!mqtt_cmd_new) return;
+	mqtt_cmd_new = 0;
+
+	if(strncmp(mqtt_cmd, "FORWARD", 7) == 0) COMM_Transmit(FORWARD);
+	else if(strncmp(mqtt_cmd, "BACKWARD", 8) == 0) COMM_Transmit(BACKWARD);
+	else if(strncmp(mqtt_cmd, "STOP", 4) == 0) COMM_Transmit(STOP);
+	else if(strncmp(mqtt_cmd, "LEFT", 4) == 0) COMM_Transmit(LEFT);
+	else if(strncmp(mqtt_cmd, "RIGHT", 5) == 0) COMM_Transmit(RIGHT);
+}
+
 // 菜单数据统一整合赋值函数
 void Menu_Data_Update(void)
 {
@@ -200,7 +216,7 @@ void Menu_Data_Update(void)
   menu_data.smoke_adc = mq2_adc;
   menu_data.smoke_ppm = mq2_ppm;
   menu_data.rc522_ver = rc522_ver;
-  menu_data.rc522_ok = (rc522_ver == 0x92 || rc522_ver == 0x91) ? 1 : 0;
+  menu_data.rc522_ok = (rc522_ver != 00 && rc522_ver != 0xFF) ? 1 : 0;
   menu_data.card_valid = card_valid;
   memcpy(menu_data.card_id, card_id, 4);
   menu_data.esp_status = (uint8_t)esp_status;
@@ -250,6 +266,7 @@ int main(void)
   MX_SPI2_Init();
   MX_SPI1_Init();
   MX_ADC1_Init();
+  MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
   // ESP01S与MQTT模块初始化
   esp_status = ESP01S_Init();
@@ -281,6 +298,9 @@ int main(void)
 
   // 菜单系统初始化 (清屏并绘制静态框架)
   Menu_Init();
+	
+	// 双击通信串口初始化
+	COMM_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -293,6 +313,7 @@ int main(void)
     RC522_Test();
     IC_test();
     ESP01S_Test();
+		COMM_Test();
 
     // 2. 统一整合更新菜单数据
     Menu_Data_Update();
@@ -360,6 +381,18 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+//接收中断回调函数
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+  if (huart->Instance == USART1)
+  {
+    ESP01S_UART_RxCallback(huart); // ESP01S接收中断回调
+  }
+	if (huart->Instance == USART2)
+	{
+		COMM_Receive(); // 双机通信串口接收中断回调
+	}
+}
 
 /* USER CODE END 4 */
 

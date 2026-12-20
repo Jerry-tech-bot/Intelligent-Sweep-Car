@@ -27,4 +27,4 @@ sweep_car/main.o: ..\Core\Src\main.c ..\Core\Inc\main.h \
   ..\app\motor.h ..\app\encoder.h ..\control\pid.h ..\control\position.h \
   ..\control\angle.h ..\app\mpu6050_plus.h ..\app\i2c_softwart.h \
   ..\app\system.h ..\app\vl53l1x.h ..\control\avoid.h ..\app\brush.h \
-  ..\app\hcsr04.h ..\app\oled.h ..\app\oledfont.h
+  ..\app\hcsr04.h ..\app\oled.h ..\app\oledfont.h ..\app\comm.h

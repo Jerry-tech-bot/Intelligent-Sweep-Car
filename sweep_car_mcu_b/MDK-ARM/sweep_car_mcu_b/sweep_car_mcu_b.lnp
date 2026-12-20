@@ -35,6 +35,7 @@
 "sweep_car_mcu_b\rc522.o"
 "sweep_car_mcu_b\rcc.o"
 "sweep_car_mcu_b\mq2.o"
+"sweep_car_mcu_b\comm.o"
 "sweep_car_mcu_b\menu.o"
 "sweep_car_mcu_b\page_sensor.o"
 --strict --scatter "sweep_car_mcu_b\sweep_car_mcu_b.sct"

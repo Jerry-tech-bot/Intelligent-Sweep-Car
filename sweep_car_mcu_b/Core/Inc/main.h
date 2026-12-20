@@ -60,10 +60,15 @@ void Error_Handler(void);
 #define RC522_SPI hspi1
 #define TFT_SPI hspi2
 #define ESP01S_USART huart1
+#define COMM_USART huart2
 #define RC522_RST_Pin GPIO_PIN_13
 #define RC522_RST_GPIO_Port GPIOC
 #define RC522_CS_Pin GPIO_PIN_14
 #define RC522_CS_GPIO_Port GPIOC
+#define COMM_TX_Pin GPIO_PIN_2
+#define COMM_TX_GPIO_Port GPIOA
+#define COMM_RX_Pin GPIO_PIN_3
+#define COMM_RX_GPIO_Port GPIOA
 #define RC522_SCK_Pin GPIO_PIN_5
 #define RC522_SCK_GPIO_Port GPIOA
 #define RC522_MISO_Pin GPIO_PIN_6

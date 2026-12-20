@@ -26,4 +26,4 @@ sweep_car_mcu_b/main.o: ..\Core\Src\main.c ..\Core\Inc\main.h \
   ..\Core\Inc\adc.h ..\Core\Inc\i2c.h ..\Core\Inc\spi.h \
   ..\Core\Inc\usart.h ..\Core\Inc\gpio.h ..\app\oled.h ..\app\oledfont.h \
   ..\app\dht11.h ..\app\system.h ..\app\esp01s.h ..\app\tft.h \
-  ..\app\rcc.h ..\app\mq2.h ..\menu\menu.h ..\app\mqtt.h
+  ..\app\rcc.h ..\app\mq2.h ..\menu\menu.h ..\app\mqtt.h ..\app\comm.h

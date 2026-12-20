@@ -34,8 +34,6 @@ void CONTROL_Handle()
 
 	if (useAngle)
 		Differential = ANGLE_Loop(Target_Angle);
-	else
-		Differential = 0.0;
 
 	float target_left_speed = V_Base - Differential;
 	float target_right_speed = V_Base + Differential;
@@ -57,12 +55,22 @@ void CONTROL_Speed(float target_speed)
 	usePosition = 0;
 	useAngle = 0;
 	V_Base = target_speed;
+	Differential = 0.0f;
+}
+
+void CONTROL_TurnSpeed(float turn_speed)
+{
+	usePosition = 0;
+	useAngle = 0;
+	V_Base = 0;
+	Differential = turn_speed;
 }
 
 void CONTROL_Position(float target_position)
 {
 	usePosition = 1;
 	useAngle = 0;
+	Differential = 0.0f;
 	Target_Position = target_position;
 }
 
@@ -115,6 +123,7 @@ void CONTROL_TurnRelativeAngle(float turn_angle)
 {
 	usePosition = 0;
 	useAngle = 1;
+	V_Base = 0;
 
 	if (turn_angle <= -360)
 		turn_angle = turn_angle + ((int16_t)turn_angle / -360) * 360;

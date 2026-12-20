@@ -73,18 +73,18 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle)
     PB10     ------> USART3_TX
     PB11     ------> USART3_RX
     */
-    GPIO_InitStruct.Pin = USART3_TX_Pin;
+    GPIO_InitStruct.Pin = COMM_TX_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
-    HAL_GPIO_Init(USART3_TX_GPIO_Port, &GPIO_InitStruct);
+    HAL_GPIO_Init(COMM_TX_GPIO_Port, &GPIO_InitStruct);
 
-    GPIO_InitStruct.Pin = USART3_RX_Pin;
+    GPIO_InitStruct.Pin = COMM_RX_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
-    HAL_GPIO_Init(USART3_RX_GPIO_Port, &GPIO_InitStruct);
+    HAL_GPIO_Init(COMM_RX_GPIO_Port, &GPIO_InitStruct);
 
     /* USART3 interrupt Init */
-    HAL_NVIC_SetPriority(USART3_IRQn, 0, 0);
+    HAL_NVIC_SetPriority(USART3_IRQn, 2, 0);
     HAL_NVIC_EnableIRQ(USART3_IRQn);
   /* USER CODE BEGIN USART3_MspInit 1 */
 
@@ -107,7 +107,7 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
     PB10     ------> USART3_TX
     PB11     ------> USART3_RX
     */
-    HAL_GPIO_DeInit(GPIOB, USART3_TX_Pin|USART3_RX_Pin);
+    HAL_GPIO_DeInit(GPIOB, COMM_TX_Pin|COMM_RX_Pin);
 
     /* USART3 interrupt Deinit */
     HAL_NVIC_DisableIRQ(USART3_IRQn);

@@ -37,6 +37,7 @@
 #include "vl53l1x.h"
 #include "hcsr04.h"
 #include "oled.h"
+#include "comm.h"
 #include <stdio.h>
 /* USER CODE END Includes */
 
@@ -124,15 +125,15 @@ int main(void)
 	BRUSH_Init();
 
   // MPU6050初始化
-  while (MPU6050_Init() != 0);
-  MPU6050_Calibrate(200);
+//  while (MPU6050_Init() != 0);
+//  MPU6050_Calibrate(200);
 
   // 闭环控制初始化
-	CONTROL_Init();
+	// CONTROL_Init();
 
 	// VL53L1X初始化
-	while (VL53L1X_Init() != 0);
-	VL53L1X_GetDistance();
+//	while (VL53L1X_Init() != 0);
+//	VL53L1X_GetDistance();
 
   // HCSR04初始化
   HCSR04_Init();
@@ -143,6 +144,9 @@ int main(void)
     OLED_Init();
     OLED_Clear();
   }
+	
+	// 双击通信初始化
+	// COMM_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -183,32 +187,44 @@ int main(void)
   while (1)
   {
     // 电机驱动
-    // MOTOR_SetSpeed(30,30);
+    MOTOR_SetSpeed(30,30);
 		
 		// 边刷电机驱动
 		BRUSH_SetSpeed(20, 0);
 
     // 编码器测速
-    OLED_ShowDouble(1, 1, ENCODER_GetLeftSpeed(), 4, 3, 12, 0);
-    OLED_ShowDouble(1, 3, ENCODER_GetLeftDistance(), 4, 3, 12, 0);
-    OLED_ShowDouble(1, 5, ENCODER_GetRightSpeed(), 4, 3, 12, 0);
-    OLED_ShowDouble(1, 7, ENCODER_GetRightDistance(), 4, 3, 12, 0);
+//    OLED_ShowDouble(1, 1, ENCODER_GetLeftSpeed(), 4, 3, 12, 0);
+//    OLED_ShowDouble(1, 3, ENCODER_GetLeftDistance(), 4, 3, 12, 0);
+//    OLED_ShowDouble(1, 5, ENCODER_GetRightSpeed(), 4, 3, 12, 0);
+//    OLED_ShowDouble(1, 7, ENCODER_GetRightDistance(), 4, 3, 12, 0);
 
     // MPU6050姿态更新
     // MPU6050_QuaternionUpdate();
-    MPU6050_GetEuler(&euler);
-    roll = euler.roll;
-    pitch = euler.pitch;
-    yaw = euler.yaw;
-    printf("%.2f, %.2f, %.2f\r\n", roll, pitch, yaw);
+//    MPU6050_GetEuler(&euler);
+//    roll = euler.roll;
+//    pitch = euler.pitch;
+//    yaw = euler.yaw;
+    // printf("%.2f, %.2f, %.2f\r\n", roll, pitch, yaw);
 
 		// VL53L1X测距
-		uint16_t distance_mm = VL53L1X_GetDistance();
-		OLED_ShowDouble(60, 1, distance_mm / 10.0, 3, 1, 12, 0);
+//		uint16_t distance_mm = VL53L1X_GetDistance();
+//		OLED_ShowDouble(60, 1, distance_mm / 10.0, 3, 1, 12, 0);
+		
+		// 双机通信指令处理
+		COMM_Process();
+		// COMM_Transmit();
+//		if(RxFlag){
+//			COMM_Transmit();
+//			RxFlag = 0;
+//		}
 
+		// 非阻塞双路超声波更新（可用 HCSR04_GetDistanceById(0/1) 获取最新距离）
+		HCSR04_Update();
+
+		OLED_ShowDouble(1, 1, HCSR04_GetDistanceById(0), 3, 3, 12, 0);
+		OLED_ShowDouble(1, 3, HCSR04_GetDistanceById(1), 3, 3, 12, 0);
 		// 避障测试
 		// CONTROL_AvoidObstacle(100);
-
     // HCSR04测距
     //		if (HAL_GetTick() - last_dist_time >= 60){
     //        last_dist_time = HAL_GetTick();
@@ -263,6 +279,18 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+	if (huart->Instance == USART3)
+	{
+		COMM_Receive(); // 双机通信串口接收中断回调
+	}
+}
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+	HCSR04_EXTI_Callback(GPIO_Pin); // 双路超声波 ECHO 双边沿外部中断回调
+}
 
 /* USER CODE END 4 */
 

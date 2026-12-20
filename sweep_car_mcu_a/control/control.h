@@ -10,6 +10,7 @@ void CONTROL_Init();
 void CONTROL_Handle();
 void CONTROL_Clean();
 void CONTROL_Speed(float target_speed);
+void CONTROL_TurnSpeed(float turn_speed);
 void CONTROL_Position(float target_position);
 void CONTROL_Angle(float target_angle);
 void CONTROL_GoStraight(float target_speed);
