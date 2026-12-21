@@ -1,61 +1,110 @@
 #include "comm.h"
-#include <string.h>
 
-// #define COMM_USART huart2
+static uint8_t rx_byte;
+static uint8_t frame[5];
+static uint8_t used;
+static volatile uint8_t requested;
+static volatile uint8_t confirmed;
+static volatile uint32_t last_ack;
+static uint32_t last_send;
+static uint32_t sent_count;
+static volatile uint32_t ack_count;
+static uint8_t tx_failed;
 
-// 发送数组
-unsigned char TxByte;
-char TxBuffer[256];
-uint8_t TxCounter = 0;
+void COMM_GetStats(uint32_t *sent, uint32_t *acks, uint8_t *target)
+{
+    *sent = sent_count;
+    *acks = ack_count;
+    *target = tx_failed ? 0 : requested;
+}
 
-// 接收数组
-unsigned char RxByte;
-char RxFlag = 0;
-char RxBuffer[256];
-uint8_t RxCounter = 0;
-
-// 小车数据
+char RxFlag;
 float Speed;
 float Distance;
 float Yaw;
 
-// 接收中断开启
-void COMM_Init(){
-	HAL_UART_Receive_IT(&COMM_USART, &RxByte, 1);
+void COMM_Init(void)
+{
+    HAL_UART_Receive_IT(&COMM_USART, &rx_byte, 1);
+    COMM_Sync(0);
 }
 
-// 串口发送
-void COMM_Transmit(uint8_t cmd){
-	TxBuffer[0] = cmd; 
-	TxBuffer[1] = 0x0D; 
-	TxBuffer[2] = 0x0A;
-	HAL_UART_Transmit(&COMM_USART, (uint8_t*)TxBuffer, 3, 0xffff);
-	memset(TxBuffer,0x00,sizeof(TxBuffer));
-	uint8_t TxCounter = 0;
+void COMM_Transmit(uint8_t cmd)
+{
+    uint8_t data[] = {cmd, 0x0D, 0x0A};
+    HAL_UART_Transmit(&COMM_USART, data, sizeof(data), 10);
 }
 
-// 串口接收
-void COMM_Receive(){
-	if(RxCounter >= 255)  //溢出判断
-	{
-		RxCounter = 0;
-		memset(RxBuffer,0x00,sizeof(RxBuffer)); 	  
-	}
-	else
-	{
-		RxBuffer[RxCounter++] = RxByte;   //接收数据转存
-		if((RxBuffer[RxCounter-1] == 0x0A)&&(RxBuffer[RxCounter-2] == 0x0D)) //判断结束位
-		{
-			Speed = RxBuffer[0];
-			Distance = RxBuffer[1];
-			Yaw = RxBuffer[2];
-			RxFlag = 1;
-			RxCounter = 0;
-			memset(RxBuffer,0x00,sizeof(RxBuffer)); //清空数组
-			
-		}
-	}
+uint8_t COMM_ConfirmedState(void)
+{
+    if (confirmed != requested || HAL_GetTick() - last_ack >= COMM_TIMEOUT_MS)
+        return 0;
+    return confirmed;
+}
 
-	HAL_UART_Receive_IT(&COMM_USART, &RxByte, 1);
+void COMM_Sync(uint8_t unlocked)
+{
+    if (COMM_USART.RxState == HAL_UART_STATE_READY)
+        HAL_UART_Receive_IT(&COMM_USART, &rx_byte, 1);
+    uint32_t now = HAL_GetTick();
+    uint8_t target = unlocked ? COMM_UNLOCK : COMM_LOCK;
+    if (requested == COMM_UNLOCK && HAL_GetTick() - last_ack >= COMM_TIMEOUT_MS)
+        target = COMM_LOCK;
+    if (requested == COMM_LOCK && !COMM_ConfirmedState())
+        target = COMM_LOCK;
+
+    if (target != requested)
+    {
+        requested = target;
+        confirmed = 0;
+        if (target == COMM_LOCK)
+            COMM_Transmit(STOP);
+    }
+    else if (now - last_send < COMM_SYNC_MS)
+        return;
+
+    last_send = now;
+    tx_failed = COMM_SendState(target) != HAL_OK;
+    if (!tx_failed) ++sent_count;
+}
+
+void COMM_Receive(void)
+{
+    static uint32_t last_byte;
+    uint32_t now = HAL_GetTick();
+    if (now - last_byte > 20U) used = 0;
+    last_byte = now;
+    frame[used++] = rx_byte;
+    if (used == 4 && frame[2] == 0x0D && frame[3] == 0x0A &&
+        (frame[0] & COMM_ACK) && COMM_StateValid(frame[0] ^ COMM_ACK, frame[1] ^ COMM_ACK))
+    {
+        confirmed = frame[0] ^ COMM_ACK;
+        if (confirmed == requested)
+        {
+            last_ack = now;
+            ++ack_count;
+        }
+        used = 0;
+    }
+    else if (used == sizeof(frame))
+    {
+        if (frame[3] == 0x0D && frame[4] == 0x0A)
+        {
+            Speed = frame[0];
+            Distance = frame[1];
+            Yaw = frame[2];
+            RxFlag = 1;
+        }
+        used = 0;
+    }
+    HAL_UART_Receive_IT(&COMM_USART, &rx_byte, 1);
+}
+
+void HAL_UART_ErrorCallback(UART_HandleTypeDef *uart)
+{
+    if (uart != &COMM_USART) return;
+    used = 0;
+    confirmed = 0;
+    HAL_UART_Receive_IT(uart, &rx_byte, 1);
 }
 

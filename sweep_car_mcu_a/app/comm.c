@@ -2,71 +2,130 @@
 #include "encoder.h"
 #include "mpu6050_plus.h"
 #include "control.h"
-#include <string.h>
+#include "motor.h"
+#include "brush.h"
 
-// #define COMM_USART huart3
+static uint8_t rx_byte;
+static uint8_t frame[4];
+static uint8_t used;
+static volatile uint8_t pending_state;
+static volatile uint8_t pending_command;
+static volatile uint32_t state_tick;
+static volatile uint8_t unlocked;
+static volatile uint32_t last_sync;
+static volatile COMM_RxStatus rx_status;
 
-// 指令
-uint8_t Command;
-
-// 发送数组
-unsigned char TxByte;
-char TxBuffer[256];
-uint8_t TxCounter = 0;
-
-// 接收数组
-unsigned char RxByte;
-char RxFlag = 0;
-char RxBuffer[256];
-uint8_t RxCounter = 0;
-
-void COMM_Init(){
-	HAL_UART_Receive_IT(&COMM_USART, &RxByte, 1);
+COMM_RxStatus COMM_GetRxStatus(void)
+{
+    uint32_t mask = __get_PRIMASK();
+    __disable_irq();
+    COMM_RxStatus status = rx_status;
+    __set_PRIMASK(mask);
+    return status;
 }
 
-// 串口发送
-void COMM_Transmit(){
-	TxBuffer[0] = ENCODER_GetSpeed(); 
-	TxBuffer[1] = ENCODER_GetDistance(); 
-	TxBuffer[2] = MPU6050_GetEulerYaw();
-	TxBuffer[3] = 0x0D;
-	TxBuffer[4] = 0x0A;
-	HAL_UART_Transmit(&COMM_USART, (uint8_t*)TxBuffer, 5, 0xffff);
-	memset(TxBuffer, 0x00, sizeof(TxBuffer));
-	uint8_t TxCounter = 0;
+void COMM_Init(void)
+{
+    HAL_UART_Receive_IT(&COMM_USART, &rx_byte, 1);
 }
 
-// 串口接收（中断中仅收包并置标志，不执行耗时/阻塞控制）
-void COMM_Receive(){
-	if(RxCounter >= 255)  //溢出判断
-	{
-		RxCounter = 0;
-		memset(RxBuffer,0x00,sizeof(RxBuffer)); 	  
-	}
-	else
-	{
-		RxBuffer[RxCounter++] = RxByte;   //接收数据转存
-		if(RxCounter >= 2 && (RxBuffer[RxCounter-1] == 0x0A) && (RxBuffer[RxCounter-2] == 0x0D)) //判断结束位
-		{
-			Command = RxBuffer[0];
-			RxFlag = 1;
-			RxCounter = 0;
-			memset(RxBuffer,0x00,sizeof(RxBuffer)); //清空数组
-		}
-	}
-	HAL_UART_Receive_IT(&COMM_USART, &RxByte, 1);
+void COMM_Transmit(void)
+{
+    uint8_t telemetry[] = {(uint8_t)ENCODER_GetSpeed(), (uint8_t)ENCODER_GetDistance(),
+                           (uint8_t)MPU6050_GetEulerYaw(), 0x0D, 0x0A};
+    HAL_UART_Transmit(&COMM_USART, telemetry, sizeof(telemetry), 10);
 }
 
-// 在主循环中处理已接收到的控制指令
-void COMM_Process(){
-	if(!RxFlag)
-		return;
-	RxFlag = 0;
-	switch(Command){
-		case FORWARD:  CONTROL_GoStraight(200); break;
-		case BACKWARD: CONTROL_GoStraight(-200); break;
-		case STOP:     CONTROL_Clean(); break;
-		case LEFT:     CONTROL_TurnSpeed(120); break;
-		case RIGHT:    CONTROL_TurnSpeed(-120); break;
-	}
+uint8_t COMM_IsUnlocked(void)
+{
+    return unlocked && pending_state != COMM_LOCK && HAL_GetTick() - last_sync < COMM_TIMEOUT_MS;
+}
+
+void COMM_Receive(void)
+{
+    static uint32_t last_byte;
+    uint32_t now = HAL_GetTick();
+    if (now - last_byte > 20U) used = 0;
+    last_byte = now;
+    frame[used++] = rx_byte;
+    if (used >= 2 && rx_byte == 0x0A && frame[used - 2] == 0x0D)
+    {
+        uint8_t cmd = frame[0];
+        if (used == 4 && COMM_StateValid(cmd, frame[1]))
+        {
+            rx_status.state = cmd;
+            rx_status.state_tick = now;
+            rx_status.state_count++;
+            if (pending_state != COMM_LOCK)
+            {
+                pending_state = cmd;
+                state_tick = now;
+                if (cmd == COMM_LOCK)
+                    pending_command = STOP;
+            }
+        }
+        else if (used == 3 && cmd >= FORWARD && cmd <= RIGHT)
+        {
+            rx_status.command = cmd;
+            if (cmd == STOP || (COMM_IsUnlocked() && pending_command != STOP))
+                pending_command = cmd;
+        }
+        used = 0;
+    }
+    if (used == sizeof(frame))
+        used = 0;
+    HAL_UART_Receive_IT(&COMM_USART, &rx_byte, 1);
+}
+
+void HAL_UART_ErrorCallback(UART_HandleTypeDef *uart)
+{
+    if (uart != &COMM_USART) return;
+    used = 0;
+    pending_state = COMM_LOCK;
+    pending_command = STOP;
+    HAL_UART_Receive_IT(uart, &rx_byte, 1);
+}
+
+static void stop_drive(void)
+{
+    CONTROL_Clean();
+    MOTOR_SetSpeed(0, 0);
+    BRUSH_SetSpeed(0, 0);
+}
+
+void COMM_Process(void)
+{
+    uint32_t mask = __get_PRIMASK();
+    __disable_irq();
+    uint8_t state = pending_state;
+    uint8_t command = pending_command;
+    uint32_t received = state_tick;
+    pending_state = 0;
+    pending_command = 0;
+    __set_PRIMASK(mask);
+
+    if (unlocked && HAL_GetTick() - last_sync >= COMM_TIMEOUT_MS)
+    {
+        unlocked = 0;
+        command = STOP;
+    }
+    if (state)
+    {
+        last_sync = received;
+        unlocked = state == COMM_UNLOCK && HAL_GetTick() - received < COMM_TIMEOUT_MS;
+        if (!unlocked) command = STOP;
+    }
+    if (command == STOP)
+        stop_drive();
+    if (state)
+        COMM_SendState(COMM_ACK | (unlocked ? COMM_UNLOCK : COMM_LOCK));
+
+    if (!COMM_IsUnlocked()) return;
+    switch (command)
+    {
+        case FORWARD:  CONTROL_GoStraight(200); break;
+        case BACKWARD: CONTROL_GoStraight(-200); break;
+        case LEFT:     CONTROL_TurnSpeed(120); break;
+        case RIGHT:    CONTROL_TurnSpeed(-120); break;
+    }
 }

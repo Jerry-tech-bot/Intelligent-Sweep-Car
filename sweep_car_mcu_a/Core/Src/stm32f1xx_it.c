@@ -23,6 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "control.h"
+#include "comm.h"
 #include "encoder.h"
 #include "speed.h"
 #include "position.h"
@@ -199,7 +200,8 @@ void SysTick_Handler(void)
     last_speed_time = HAL_GetTick();
     ENCODER_Update();
 		MPU6050_QuaternionUpdate();
-		CONTROL_Handle();
+		if (COMM_IsUnlocked())
+			CONTROL_Handle();
   }
   /* USER CODE END SysTick_IRQn 1 */
 }

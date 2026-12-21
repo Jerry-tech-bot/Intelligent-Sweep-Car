@@ -385,6 +385,9 @@ char PcdRequest ( u8 ucReq_code, u8 * pTagType )
    ucComMF522Buf [ 0 ] = ucReq_code;		//存入 卡片命令字
  
    cStatus = PcdComMF522 ( PCD_TRANSCEIVE,	ucComMF522Buf, 1, ucComMF522Buf, & ulLen );	//寻卡  
+   // 保留读卡器的无卡结果，便于上层区分移卡和通信异常。
+   if ( cStatus == MI_NOTAGERR )
+     return MI_NOTAGERR;
   
    if ( ( cStatus == MI_OK ) && ( ulLen == 0x10 ) )	//寻卡成功返回卡类型 
    {    
@@ -427,6 +430,9 @@ char PcdAnticoll ( u8 * pSnr )
    
     cStatus = PcdComMF522 ( PCD_TRANSCEIVE, ucComMF522Buf, 2, ucComMF522Buf, & ulLen);//与卡片通信
 	
+    if (cStatus == MI_OK && ulLen != 40U)
+      cStatus = MI_ERR;
+
     if ( cStatus == MI_OK)		//通信成功
     {
 			for ( uc = 0; uc < 4; uc ++ )

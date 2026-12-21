@@ -6,6 +6,8 @@
  */
 #include "oled.h"
 
+static uint8_t oled_ready;
+
 /**********************************************************
  * 初始化命令,根据芯片手册书写，详细步骤见上图以及注意事项
  ***********************************************************/
@@ -26,6 +28,8 @@ uint8_t CMD_Data[]={
 void OLED_Init(void)
 {
 	HAL_Delay(200);
+	oled_ready = HAL_I2C_IsDeviceReady(&hi2c1, 0x78, 2, 10) == HAL_OK;
+	if (!oled_ready) return;
 
 	uint8_t i = 0;
 	for(i=0; i<23; i++)
@@ -43,7 +47,8 @@ void OLED_Init(void)
  */
 void OLED_WR_CMD(uint8_t cmd)
 {
-	HAL_I2C_Mem_Write(&hi2c1 ,0x78,0x00,I2C_MEMADD_SIZE_8BIT,&cmd,1,0x100);
+	if (oled_ready && HAL_I2C_Mem_Write(&hi2c1, 0x78, 0x00, I2C_MEMADD_SIZE_8BIT, &cmd, 1, 10) != HAL_OK)
+		oled_ready = 0;
 }
 
 /**
@@ -54,7 +59,8 @@ void OLED_WR_CMD(uint8_t cmd)
  */
 void OLED_WR_DATA(uint8_t data)
 {
-	HAL_I2C_Mem_Write(&hi2c1 ,0x78,0x40,I2C_MEMADD_SIZE_8BIT,&data,1,0x100);
+	if (oled_ready && HAL_I2C_Mem_Write(&hi2c1, 0x78, 0x40, I2C_MEMADD_SIZE_8BIT, &data, 1, 10) != HAL_OK)
+		oled_ready = 0;
 }
 
 /**

@@ -4,13 +4,17 @@
 #include "main.h"
 #include "usart.h"
 
-#define FORWARD 1
-#define BACKWARD 2
-#define STOP 3
-#define LEFT 4
-#define RIGHT 5
+#include "../../car_protocol.h"
 
-extern char RxFlag;
+typedef struct {
+    uint32_t state_count;
+    uint32_t state_tick;
+    uint8_t state;
+    uint8_t command;
+} COMM_RxStatus;
+
+COMM_RxStatus COMM_GetRxStatus(void);
+uint8_t COMM_IsUnlocked(void);
 
 void COMM_Init();
 void COMM_Transmit();

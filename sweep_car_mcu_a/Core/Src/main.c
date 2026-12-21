@@ -59,6 +59,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+static uint8_t oled_ready;
 // MPU6050变量
 EulerAngles_t euler;
 float roll, pitch, yaw;
@@ -76,6 +77,35 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+static void COMM_OLED_Test(void)
+{
+    static uint32_t last_refresh;
+    static const char *const commands[] = {
+        [0] = "--", [FORWARD] = "FORWARD", [BACKWARD] = "BACKWARD",
+        [STOP] = "STOP", [LEFT] = "LEFT", [RIGHT] = "RIGHT"
+    };
+    if (!oled_ready || HAL_GetTick() - last_refresh < 250U)
+        return;
+    last_refresh = HAL_GetTick();
+
+    COMM_RxStatus status = COMM_GetRxStatus();
+    char line[22];
+    const char *link = !status.state ? "WAIT" :
+        HAL_GetTick() - status.state_tick >= COMM_TIMEOUT_MS ? "TIMEOUT" : "ONLINE";
+    snprintf(line, sizeof(line), "B:%-7s RX:%06lu", link,
+             (unsigned long)(status.state_count % 1000000U));
+    OLED_ShowString(0, 0, line, 12, 0);
+    if (status.state)
+        snprintf(line, sizeof(line), "RX: %-6s 0x%02X", status.state == COMM_UNLOCK ? "UNLOCK" : "LOCK", status.state);
+    else
+        snprintf(line, sizeof(line), "RX: --         ");
+    OLED_ShowString(0, 2, line, 12, 0);
+    OLED_ShowString(0, 4, COMM_IsUnlocked() ? "A: UNLOCKED" : "A: LOCKED  ", 16, 0);
+    snprintf(line, sizeof(line), "CMD: %-8s", commands[status.command]);
+    OLED_ShowString(0, 6, line, 16, 0);
+    OLED_ShowDouble(1, 1, HCSR04_GetDistanceById(0), 3, 3, 12, 0);
+    OLED_ShowDouble(1, 3, HCSR04_GetDistanceById(1), 3, 3, 12, 0);
+}
 
 /* USER CODE END 0 */
 
@@ -123,6 +153,7 @@ int main(void)
 	
 	// 边刷电机初始化
 	BRUSH_Init();
+  BRUSH_SetSpeed(0, 0);
 
   // MPU6050初始化
 //  while (MPU6050_Init() != 0);
@@ -143,10 +174,11 @@ int main(void)
   {
     OLED_Init();
     OLED_Clear();
+    oled_ready = 1;
   }
 	
 	// 双击通信初始化
-	// COMM_Init();
+  COMM_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -186,12 +218,6 @@ int main(void)
   // OLED_ShowString(1,1,"hello,world",12,0);
   while (1)
   {
-    // 电机驱动
-    MOTOR_SetSpeed(30,30);
-		
-		// 边刷电机驱动
-		BRUSH_SetSpeed(20, 0);
-
     // 编码器测速
 //    OLED_ShowDouble(1, 1, ENCODER_GetLeftSpeed(), 4, 3, 12, 0);
 //    OLED_ShowDouble(1, 3, ENCODER_GetLeftDistance(), 4, 3, 12, 0);
@@ -213,16 +239,11 @@ int main(void)
 		// 双机通信指令处理
 		COMM_Process();
 		// COMM_Transmit();
-//		if(RxFlag){
-//			COMM_Transmit();
-//			RxFlag = 0;
-//		}
 
 		// 非阻塞双路超声波更新（可用 HCSR04_GetDistanceById(0/1) 获取最新距离）
 		HCSR04_Update();
 
-		OLED_ShowDouble(1, 1, HCSR04_GetDistanceById(0), 3, 3, 12, 0);
-		OLED_ShowDouble(1, 3, HCSR04_GetDistanceById(1), 3, 3, 12, 0);
+		COMM_OLED_Test();
 		// 避障测试
 		// CONTROL_AvoidObstacle(100);
     // HCSR04测距

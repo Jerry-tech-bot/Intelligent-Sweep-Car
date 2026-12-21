@@ -1,12 +1,9 @@
 #include "page_sensor.h"
+#include "comm.h"
 #include "tft.h"
+#include "mq2.h"
 #include <stdio.h>
 #include <string.h>
-
-/* 烟雾报警阈值（可与 mq2.h 保持一致） */
-#ifndef MQ2_ALARM_THRESHOLD_PPM
-#define MQ2_ALARM_THRESHOLD_PPM  200.0f
-#endif
 
 /**
  * @brief 进入传感器仪表盘页：绘制静态 UI 框架、标题栏、分割线与底部栏 (全屏清屏与线框只绘制1次)
@@ -27,20 +24,21 @@ void PageSensor_Enter(void)
 
     // 4. 底部导航栏 (占用 144~159 像素高度, 对应第9行)
     TFT_FullScreen(0, 144, 127, 159, BLUE2);
-    TFT_ShowString(0, 144, WHITE, BLUE2, "  < Page 1/1 >  ");
+    TFT_ShowString(0, 144, WHITE, BLUE2, "  MCU-A: WAIT   ");
 }
 
 /**
  * @brief 严格定长绘制一行（恰好16字符铺满128像素，不足补空格，超长截断，彻底杜绝换行溢出）
  */
-static void Draw_Line16(uint8_t y, uint16_t fc, uint16_t bc, char *str)
+static void Draw_Line16(uint8_t y, uint16_t fc, uint16_t bc, const char *str)
 {
-    uint8_t len = (uint8_t)strlen(str);
-    if (len < 16) {
-        memset(str + len, ' ', 16 - len);
-    }
-    str[16] = '\0';
-    TFT_ShowString(0, y, fc, bc, str);
+    char row[17];
+    size_t len = strlen(str);
+    if (len > 16) len = 16;
+    memcpy(row, str, len);
+    memset(row + len, ' ', 16 - len);
+    row[16] = '\0';
+    TFT_ShowString(0, y, fc, bc, row);
 }
 
 /**
@@ -54,6 +52,14 @@ void PageSensor_Update(const MenuData_t *data)
     }
 
     char line_buf[48];
+    char target = data->tx_state == COMM_UNLOCK ? 'U' : data->tx_state == COMM_LOCK ? 'L' : '!';
+    snprintf(line_buf, sizeof(line_buf), "%c TX:%04lu A:%04lu", target,
+             (unsigned long)(data->sent_count % 10000U), (unsigned long)(data->ack_count % 10000U));
+    Draw_Line16(0, WHITE, BLUE2, line_buf);
+    const char *drive = data->drive_state == COMM_UNLOCK ? "UNLOCKED" :
+                        data->drive_state == COMM_LOCK ? "LOCKED" : "WAIT";
+    snprintf(line_buf, sizeof(line_buf), "MCU-A: %s", drive);
+    Draw_Line16(144, WHITE, BLUE2, line_buf);
 
     // --- Line 1: 温度显示 (Y=24) ---
     snprintf(line_buf, sizeof(line_buf), "Temp : %5.1f 'C", data->temp);
@@ -73,20 +79,23 @@ void PageSensor_Update(const MenuData_t *data)
 
     // --- Line 4: RC522 模块连接状态 (Y=84) ---
     if (data->rc522_ok) {
-        snprintf(line_buf, sizeof(line_buf), "RFID : OK (0x%02X)", data->rc522_ver);
-        Draw_Line16(84, GREEN, BLACK, line_buf);
+        snprintf(line_buf, sizeof(line_buf), "RFID:%02X %s", data->rc522_ver,
+                 data->car_unlocked ? "UNLOCKED" : "LOCKED");
+        Draw_Line16(84, data->car_unlocked ? GREEN : YELLOW, BLACK, line_buf);
     } else {
         snprintf(line_buf, sizeof(line_buf), "RFID : Err(0x%02X)", data->rc522_ver);
         Draw_Line16(84, RED, BLACK, line_buf);
     }
 
     // --- Line 5: 射频卡读取结果/UID (Y=102) ---
-    if (data->card_valid) {
+    if (data->uid_read_failed) {
+        Draw_Line16(102, RED, BLACK, "UID : READ ERR");
+    } else if (data->card_valid) {
         snprintf(line_buf, sizeof(line_buf), "UID : %02X%02X%02X%02X",
                  data->card_id[0], data->card_id[1], data->card_id[2], data->card_id[3]);
         Draw_Line16(102, YELLOW, BLACK, line_buf);
     } else {
-        Draw_Line16(102, GRAY0, BLACK, "UID : ---- ----");
+        Draw_Line16(102, GRAY0, BLACK, (HAL_GetTick() / 500U) % 2U ? "UID : WAIT." : "UID : WAIT...");
     }
 
     // --- Line 6: ESP8266 WiFi 联网状态与接收指令 (Y=120) ---

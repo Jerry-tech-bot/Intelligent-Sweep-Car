@@ -35,6 +35,7 @@
 #include "menu.h"
 #include "mqtt.h"
 #include "comm.h"
+#include <string.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -44,6 +45,8 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
+#define RFID_RELEASE_MS     250U
+#define RFID_RELEASE_SCANS  3U
 
 /* USER CODE END PD */
 
@@ -73,6 +76,10 @@ uint32_t last_tick_time;
 uint8_t card_id[4];
 uint8_t rc522_ver;
 uint8_t card_valid;
+static uint8_t car_unlocked = 0;
+static const uint8_t authorized_uids[][4] = {
+  {0x7A, 0x1F, 0xBF, 0x81}
+};
 
 // MQ2变量
 uint16_t mq2_adc;
@@ -170,22 +177,56 @@ void RC522_Test(void)
   rc522_ver = ReadRawRC(VersionReg);
 }
 
-// RC522读卡测试函数 (仅检测刷卡并更新卡号与标志位)
-void IC_test(void)
+static uint8_t RFID_IsAuthorized(const uint8_t *uid)
 {
-  u8 ucArray_ID[4];
-  u8 ucStatusReturn;
-
-  ucStatusReturn = PcdRequest(PICC_REQALL, ucArray_ID);
-  if (ucStatusReturn == MI_OK)
+  for (size_t index = 0; index < sizeof(authorized_uids) / sizeof(authorized_uids[0]); ++index)
   {
-    if (PcdAnticoll(ucArray_ID) == MI_OK)
-    {
-      card_valid = 1;
-      memcpy(card_id, ucArray_ID, 4);
-      PcdHalt(); // 让卡片休眠，防重复刷新
-    }
+    if (memcmp(uid, authorized_uids[index], sizeof(authorized_uids[index])) == 0)
+      return 1;
   }
+  return 0;
+}
+
+// 一次放卡只切换一次。连续确认无卡后，才允许下一次刷卡。
+static void RFID_Process(void)
+{
+  static uint8_t swipe_consumed;
+  static uint8_t empty_scans;
+  static uint32_t empty_since;
+  uint8_t uid[sizeof(card_id)];
+  uint8_t status = PcdRequest(PICC_REQALL, uid);
+
+  if (status == MI_NOTAGERR)
+  {
+    if (!swipe_consumed) return;
+    uint32_t now = HAL_GetTick();
+    if (empty_scans == 0U) empty_since = now;
+    if (empty_scans < RFID_RELEASE_SCANS) ++empty_scans;
+    if (empty_scans >= RFID_RELEASE_SCANS && now - empty_since >= RFID_RELEASE_MS)
+      swipe_consumed = 0;
+    return;
+  }
+
+  // 寻卡异常或 UID 读取失败都不能作为移卡依据。
+  empty_scans = 0;
+  if (status != MI_OK) return;
+  menu_data.uid_read_failed = (PcdAnticoll(uid) != MI_OK);
+  if (menu_data.uid_read_failed)
+  {
+    car_unlocked = 0;
+    card_valid = 0;
+    swipe_consumed = 1;
+    return;
+  }
+  PcdHalt();
+
+  card_valid = 1;
+  memcpy(card_id, uid, sizeof(card_id));
+  if (!RFID_IsAuthorized(uid))
+    car_unlocked = 0;  // 保留原有行为：非白名单卡锁车
+  else if (!swipe_consumed)
+    car_unlocked = !car_unlocked;
+  swipe_consumed = 1;
 }
 
 // MQ2烟雾传感器测试函数
@@ -194,6 +235,9 @@ void MQ2_Test ( void )
 	// 获取 10 次滤波采样的 ADC 原始值与 PPM 烟雾浓度
 	mq2_adc = MQ2_Get_Average_ADC(10);
 	mq2_ppm = MQ2_Get_PPM();
+  // 有源蜂鸣器低电平响，使用和 TFT 相同的烟雾浓度阈值。
+  HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin,
+                    mq2_ppm >= MQ2_ALARM_THRESHOLD_PPM ? GPIO_PIN_RESET : GPIO_PIN_SET);
 }
 
 // 双机通信串口测试函数（仅在收到新 MQTT 指令时转发一次）
@@ -201,9 +245,10 @@ void COMM_Test(){
 	if(!mqtt_cmd_new) return;
 	mqtt_cmd_new = 0;
 
-	if(strncmp(mqtt_cmd, "FORWARD", 7) == 0) COMM_Transmit(FORWARD);
+	if(strncmp(mqtt_cmd, "STOP", 4) == 0) COMM_Transmit(STOP);
+	else if(!car_unlocked || COMM_ConfirmedState() != COMM_UNLOCK) return;
+	else if(strncmp(mqtt_cmd, "FORWARD", 7) == 0) COMM_Transmit(FORWARD);
 	else if(strncmp(mqtt_cmd, "BACKWARD", 8) == 0) COMM_Transmit(BACKWARD);
-	else if(strncmp(mqtt_cmd, "STOP", 4) == 0) COMM_Transmit(STOP);
 	else if(strncmp(mqtt_cmd, "LEFT", 4) == 0) COMM_Transmit(LEFT);
 	else if(strncmp(mqtt_cmd, "RIGHT", 5) == 0) COMM_Transmit(RIGHT);
 }
@@ -218,6 +263,9 @@ void Menu_Data_Update(void)
   menu_data.rc522_ver = rc522_ver;
   menu_data.rc522_ok = (rc522_ver != 00 && rc522_ver != 0xFF) ? 1 : 0;
   menu_data.card_valid = card_valid;
+  menu_data.car_unlocked = car_unlocked;
+  menu_data.drive_state = COMM_ConfirmedState();
+  COMM_GetStats(&menu_data.sent_count, &menu_data.ack_count, &menu_data.tx_state);
   memcpy(menu_data.card_id, card_id, 4);
   menu_data.esp_status = (uint8_t)esp_status;
   menu_data.wifi_rx_data = rx_data;
@@ -312,7 +360,8 @@ int main(void)
     DHT11_Test();
     MQ2_Test();
     RC522_Test();
-    IC_test();
+    RFID_Process();
+    COMM_Sync(car_unlocked);
     ESP01S_Test();
 		COMM_Test();
 

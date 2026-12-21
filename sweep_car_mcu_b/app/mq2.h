@@ -36,7 +36,7 @@ extern "C" {
 #define MQ2_DEFAULT_SAMPLE_NUM  10
 
 /* 烟雾报警参考阈值 (单位: PPM) */
-#define MQ2_ALARM_THRESHOLD_PPM 50.0f
+#define MQ2_ALARM_THRESHOLD_PPM 200.0f
 
 /* MQ-2 传感器综合数据结构体 */
 typedef struct {
