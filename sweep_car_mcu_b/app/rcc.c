@@ -427,6 +427,9 @@ char PcdAnticoll ( u8 * pSnr )
    
     cStatus = PcdComMF522 ( PCD_TRANSCEIVE, ucComMF522Buf, 2, ucComMF522Buf, & ulLen);//与卡片通信
 	
+    if (cStatus == MI_OK && ulLen != 40U)
+      cStatus = MI_ERR;
+
     if ( cStatus == MI_OK)		//通信成功
     {
 			for ( uc = 0; uc < 4; uc ++ )

@@ -1,12 +1,8 @@
 #include "page_sensor.h"
 #include "tft.h"
+#include "mq2.h"
 #include <stdio.h>
 #include <string.h>
-
-/* 烟雾报警阈值（可与 mq2.h 保持一致） */
-#ifndef MQ2_ALARM_THRESHOLD_PPM
-#define MQ2_ALARM_THRESHOLD_PPM  200.0f
-#endif
 
 /**
  * @brief 进入传感器仪表盘页：绘制静态 UI 框架、标题栏、分割线与底部栏 (全屏清屏与线框只绘制1次)

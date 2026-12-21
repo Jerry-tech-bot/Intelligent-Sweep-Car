@@ -42,6 +42,7 @@ typedef struct {
     uint8_t rc522_ok;     // RC522 连接状态 (1: 正常, 0: 异常)
     uint8_t rc522_ver;    // RC522 固件版本 (0x91 / 0x92)
     uint8_t card_valid;   // 是否读到有效卡 (1: 读到卡, 0: 未读到)
+    uint8_t car_unlocked; // 授权卡解锁状态
     uint8_t card_id[4];   // 4字节卡号 UID
     uint8_t esp_status;   // ESP8266 WiFi 状态 (0: ESP01S_OK, 其它: 错误码)
     uint8_t wifi_rx_data; // ESP8266 接收到的数据

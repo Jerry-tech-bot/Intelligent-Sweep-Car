@@ -194,6 +194,9 @@ void MQ2_Test ( void )
 	// 获取 10 次滤波采样的 ADC 原始值与 PPM 烟雾浓度
 	mq2_adc = MQ2_Get_Average_ADC(10);
 	mq2_ppm = MQ2_Get_PPM();
+  // 有源蜂鸣器低电平响，使用和 TFT 相同的烟雾浓度阈值。
+  HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin,
+                    mq2_ppm >= MQ2_ALARM_THRESHOLD_PPM ? GPIO_PIN_RESET : GPIO_PIN_SET);
 }
 
 // 双机通信串口测试函数（仅在收到新 MQTT 指令时转发一次）

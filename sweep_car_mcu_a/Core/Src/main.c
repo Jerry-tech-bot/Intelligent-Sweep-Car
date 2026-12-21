@@ -123,6 +123,7 @@ int main(void)
 	
 	// 边刷电机初始化
 	BRUSH_Init();
+  BRUSH_SetSpeed(0, 0);
 
   // MPU6050初始化
 //  while (MPU6050_Init() != 0);
@@ -146,7 +147,7 @@ int main(void)
   }
 	
 	// 双击通信初始化
-	// COMM_Init();
+  COMM_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -186,12 +187,6 @@ int main(void)
   // OLED_ShowString(1,1,"hello,world",12,0);
   while (1)
   {
-    // 电机驱动
-    MOTOR_SetSpeed(30,30);
-		
-		// 边刷电机驱动
-		BRUSH_SetSpeed(20, 0);
-
     // 编码器测速
 //    OLED_ShowDouble(1, 1, ENCODER_GetLeftSpeed(), 4, 3, 12, 0);
 //    OLED_ShowDouble(1, 3, ENCODER_GetLeftDistance(), 4, 3, 12, 0);

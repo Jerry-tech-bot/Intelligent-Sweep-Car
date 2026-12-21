@@ -58,7 +58,7 @@ void MX_GPIO_Init(void)
                           |TFT_DC_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pins : RC522_RST_Pin RC522_CS_Pin */
   GPIO_InitStruct.Pin = RC522_RST_Pin|RC522_CS_Pin;
