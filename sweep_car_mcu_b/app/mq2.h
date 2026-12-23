@@ -36,7 +36,7 @@ extern "C" {
 #define MQ2_DEFAULT_SAMPLE_NUM  10
 
 /* 烟雾报警参考阈值 (单位: PPM) */
-#define MQ2_ALARM_THRESHOLD_PPM 200.0f
+#define MQ2_ALARM_THRESHOLD_PPM 10.0f
 
 /* MQ-2 传感器综合数据结构体 */
 typedef struct {
@@ -52,6 +52,7 @@ typedef struct {
 void MQ2_Init(void);
 uint16_t MQ2_Get_Raw_ADC(void);
 uint16_t MQ2_Get_Average_ADC(uint8_t times);
+float MQ2_Calculate_PPM_From_ADC(uint16_t adc_avg);
 float MQ2_Get_PPM(void);
 float MQ2_Calibrate_R0(uint8_t sample_times);
 float MQ2_Get_R0(void);

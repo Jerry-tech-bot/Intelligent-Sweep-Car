@@ -14,5 +14,8 @@ void COMM_GetStats(uint32_t *sent, uint32_t *acks, uint8_t *target);
 void COMM_Init();
 void COMM_Transmit(uint8_t cmd);
 void COMM_Receive();
+void COMM_VisionInit(void);
+void COMM_VisionReceive(void);
+void COMM_VisionForward(uint8_t unlocked);
 
 #endif

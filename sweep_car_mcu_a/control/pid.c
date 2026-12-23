@@ -30,6 +30,16 @@ void PID_Clear(PID *pid){
 	pid->max_integral = 0;
 }
 
+void PID_ResetState(PID *pid) {
+    pid->error = 0;
+    pid->last_error = 0;
+    pid->prev_error = 0;
+    pid->error_int = 0;
+    pid->target = 0;
+    pid->actual = 0;
+    pid->output = 0;
+}
+
 float PID_Positional_Update(PID *pid, float target, float actual) {
     pid->target = target;
     pid->actual = actual;

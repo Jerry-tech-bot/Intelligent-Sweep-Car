@@ -35,6 +35,7 @@
 #include "menu.h"
 #include "mqtt.h"
 #include "comm.h"
+#include "buzzer.h"
 #include <string.h>
 /* USER CODE END Includes */
 
@@ -92,9 +93,19 @@ MenuData_t menu_data;
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 /* USER CODE BEGIN PFP */
-// DHT11测试函数
+// DHT11测试函数（每 2000ms 采样一次，避免每圈 HAL_Delay(20) 和关中断阻塞串口）
 void DHT11_Test()
 {
+	static uint32_t last_dht_tick = 0;
+	static uint8_t dht_inited = 0;
+	uint32_t now = HAL_GetTick();
+	if (dht_inited && (now - last_dht_tick < 2000U))
+	{
+		return;
+	}
+	dht_inited = 1;
+	last_dht_tick = now;
+
 	DHT11_Read_TempAndHumi(&temperature, &humidity);
 	OLED_ShowDouble(1, 1, temperature, 3, 1, 12, 0);
 	OLED_ShowDouble(1, 3, humidity, 3, 1, 12, 0);
@@ -113,11 +124,23 @@ void TFT_Test(){
 /* ESP-01S 与 MQTT 模块测试函数 */
 void ESP01S_Test(void)
 {
+  static int8_t last_oled_state = -1;
+
+  // 若 USART1 意外退出接收状态，及时恢复单字节中断接收
+  if (ESP01S_USART.RxState == HAL_UART_STATE_READY)
+  {
+    HAL_UART_Receive_IT(&ESP01S_USART, &ESP01S_ReceiveHandle.rx_byte, 1);
+  }
+
   if (esp_status == ESP01S_OK)
   {
     if (mqtt_status == MQTT_OK)
     {
-      OLED_ShowString(1, 5, "MQTT: OK", 12, 0);
+      if (last_oled_state != 1)
+      {
+        last_oled_state = 1;
+        OLED_ShowString(1, 5, "MQTT: OK  ", 12, 0);
+      }
 
       // 定时 2 秒向 sweep_car_b/sensor 主题发布传感器 JSON 数据（包含温湿度、烟雾与卡号）
       if (HAL_GetTick() - last_tick_time >= 2000)
@@ -145,9 +168,10 @@ void ESP01S_Test(void)
         MQTT_Ping();
       }
     }
-    else
+    else if (last_oled_state != 2)
     {
-      OLED_ShowString(1, 5, "MQTT Err", 12, 0);
+      last_oled_state = 2;
+      OLED_ShowString(1, 5, "MQTT Err  ", 12, 0);
     }
 		
     // 类似 ESP01S_ReadData 规范封装，内部自动处理协议解析、超时与缓冲区清理
@@ -161,8 +185,9 @@ void ESP01S_Test(void)
       OLED_ShowString(30, 7, ctrl_cmd, 12, 0);        // 实时显示收到的控制指令
     }
   }
-  else
+  else if (last_oled_state != 3)
   {
+    last_oled_state = 3;
     // 如果失败，屏幕会直接显示错误码（如 3 代表 WiFi 连不上，6 代表 TCP 连不上）
     OLED_ShowString(1, 5, "WiFi Err:", 12, 0);
     OLED_ShowNum(60, 5, esp_status, 1, 12, 0);
@@ -229,15 +254,21 @@ static void RFID_Process(void)
   swipe_consumed = 1;
 }
 
-// MQ2烟雾传感器测试函数
+// MQ2烟雾传感器测试函数（每 500ms 采样一次，单次平均同时算出 ADC 与 PPM，避免每圈死等 40ms）
 void MQ2_Test ( void )
 {
-	// 获取 10 次滤波采样的 ADC 原始值与 PPM 烟雾浓度
-	mq2_adc = MQ2_Get_Average_ADC(10);
-	mq2_ppm = MQ2_Get_PPM();
-  // 有源蜂鸣器低电平响，使用和 TFT 相同的烟雾浓度阈值。
-  HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin,
-                    mq2_ppm >= MQ2_ALARM_THRESHOLD_PPM ? GPIO_PIN_RESET : GPIO_PIN_SET);
+	static uint32_t last_mq2_tick = 0;
+	static uint8_t mq2_inited = 0;
+	uint32_t now = HAL_GetTick();
+	if (mq2_inited && (now - last_mq2_tick < 500U))
+	{
+		return;
+	}
+	mq2_inited = 1;
+	last_mq2_tick = now;
+
+	mq2_adc = MQ2_Get_Average_ADC(5);
+	mq2_ppm = MQ2_Calculate_PPM_From_ADC(mq2_adc);
 }
 
 // 双机通信串口测试函数（仅在收到新 MQTT 指令时转发一次）
@@ -245,8 +276,11 @@ void COMM_Test(){
 	if(!mqtt_cmd_new) return;
 	mqtt_cmd_new = 0;
 
-	if(strncmp(mqtt_cmd, "STOP", 4) == 0) COMM_Transmit(STOP);
+	// 注意：STOP_SWEEP 必须在 STOP 之前判断，避免前 4 字节误匹配 STOP
+	if(strncmp(mqtt_cmd, "STOP_SWEEP", 10) == 0) COMM_Transmit(STOP_SWEEP);
+	else if(strncmp(mqtt_cmd, "STOP", 4) == 0) COMM_Transmit(STOP);
 	else if(!car_unlocked || COMM_ConfirmedState() != COMM_UNLOCK) return;
+	else if(strncmp(mqtt_cmd, "START_SWEEP", 11) == 0) COMM_Transmit(START_SWEEP);
 	else if(strncmp(mqtt_cmd, "FORWARD", 7) == 0) COMM_Transmit(FORWARD);
 	else if(strncmp(mqtt_cmd, "BACKWARD", 8) == 0) COMM_Transmit(BACKWARD);
 	else if(strncmp(mqtt_cmd, "LEFT", 4) == 0) COMM_Transmit(LEFT);
@@ -345,34 +379,46 @@ int main(void)
   // MQ2烟雾传感器初始化
   MQ2_Init();
 
+  // 蜂鸣器初始化（默认静音）
+  BUZZER_Init();
+
   // 菜单系统初始化 (清屏并绘制静态框架)
   Menu_Init();
 	
-	// 双击通信串口初始化
+	// 双机通信串口与 K230 视觉串口初始化
 	COMM_Init();
+	COMM_VisionInit();
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    // 1. 各传感器与外设测试/数据采集
-    DHT11_Test();
-    MQ2_Test();
-    RC522_Test();
-    RFID_Process();
-    COMM_Sync(car_unlocked);
+    // 1. 最高优先级：每圈无阻塞轮询 MQTT 下发与双机串口转发/状态同步
     ESP01S_Test();
-		COMM_Test();
+    COMM_Sync(car_unlocked);
+    COMM_Test();
+    COMM_VisionForward(car_unlocked);
 
-    // 2. 统一整合更新菜单数据
-    Menu_Data_Update();
+    // 2. 分频采集传感器与 RFID（消除每圈阻塞，降低响应延迟）
+    DHT11_Test(); // 内部 2000ms 分频
+    MQ2_Test();   // 内部 500ms 分频
+    BUZZER_AlarmCheck(mq2_ppm, temperature);
 
-    // 3. 定时刷新 TFT UI 界面 (保留您配置的 >= 10ms 阈值)
+    static uint32_t last_rfid_tick = 0;
+    if (HAL_GetTick() - last_rfid_tick >= 100U)
+    {
+      last_rfid_tick = HAL_GetTick();
+      RC522_Test();
+      RFID_Process();
+    }
+
+    // 3. 定时刷新 TFT UI 界面（配合脏行缓存，内容不变的行不写 SPI）
     static uint32_t last_ui_tick = 0;
-    if (HAL_GetTick() - last_ui_tick >= 10)
+    if (HAL_GetTick() - last_ui_tick >= 100U)
     {
       last_ui_tick = HAL_GetTick();
+      Menu_Data_Update();
       Menu_Update(&menu_data);
     }
 
@@ -441,6 +487,10 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 	if (huart->Instance == USART2)
 	{
 		COMM_Receive(); // 双机通信串口接收中断回调
+	}
+	if (huart->Instance == USART3)
+	{
+		COMM_VisionReceive(); // K230 视觉串口接收中断回调
 	}
 }
 

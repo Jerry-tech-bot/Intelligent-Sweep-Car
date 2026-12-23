@@ -1,4 +1,5 @@
 #include "control.h"
+#include "comm.h"
 
 float V_Base;
 float Differential;
@@ -40,12 +41,21 @@ void CONTROL_Handle()
 	SPEED_Loop(target_left_speed, target_right_speed);
 }
 
+void CONTROL_LockHold(void)
+{
+	if (!useControl)
+		return;
+	// 上锁状态下保持速度环目标为 0，外力推动时主动施加反向阻尼力矩锁轮
+	SPEED_Loop(0.0f, 0.0f);
+}
+
 void CONTROL_Clean()
 {
 	usePosition = 0;
 	useAngle = 0;
 	V_Base = 0;
 	Differential = 0.0;
+	SPEED_Reset();
 	Target_Position = ENCODER_GetDistance();
 	Target_Angle = MPU6050_GetEulerYaw();
 }
@@ -64,6 +74,14 @@ void CONTROL_TurnSpeed(float turn_speed)
 	useAngle = 0;
 	V_Base = 0;
 	Differential = turn_speed;
+}
+
+void CONTROL_Drive(float v_base, float differential)
+{
+	usePosition = 0;
+	useAngle = 0;
+	V_Base = v_base;
+	Differential = differential;
 }
 
 void CONTROL_Position(float target_position)
@@ -147,6 +165,8 @@ void CONTROL_TurnRelativeAngle(float turn_angle)
 
 	while (fabs(euler.yaw - Target_Angle) > 3)
 	{
+		if (!COMM_IsUnlocked() || COMM_HasStopRequest())
+			break;
 		MPU6050_GetEuler(&euler);
 	}
 	CONTROL_Clean();

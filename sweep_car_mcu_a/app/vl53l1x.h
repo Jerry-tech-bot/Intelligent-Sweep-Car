@@ -43,6 +43,12 @@ uint8_t VL53L1X_Init(void);
 uint16_t VL53L1X_GetDistance(void);
 
 /**
+ * @brief  非阻塞尝试读取测距值（单位：mm）
+ * @note   仅检查数据是否就绪，未就绪立即返回 0，绝不阻塞主循环；就绪时读出距离并清除中断返回 1。
+ */
+uint8_t VL53L1X_TryGetDistance(uint16_t *distance_mm);
+
+/**
  * @brief  启动连续测距
  * @retval 0: 成功, 非0: 失败
  */

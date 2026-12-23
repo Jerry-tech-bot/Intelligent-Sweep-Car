@@ -93,14 +93,12 @@ uint16_t MQ2_Get_Average_ADC(uint8_t times)
 }
 
 /*
- * @brief  根据 10 次平均滤波采样计算并返回烟雾浓度 PPM 值
- * @retval float 烟雾浓度 PPM (洁净空气下输出 0.0)
+ * @brief  直接由已采样的平均 ADC 值换算烟雾浓度 PPM（零额外阻塞延时）
+ * @param  adc_avg 平均 ADC 数值 (0 ~ 4095)
+ * @retval float 烟雾浓度 PPM
  */
-float MQ2_Get_PPM(void)
+float MQ2_Calculate_PPM_From_ADC(uint16_t adc_avg)
 {
-    // 获取 10 次采样平均 ADC 数值
-    uint16_t adc_avg = MQ2_Get_Average_ADC(10);
-
     // 计算当前传感器阻值 Rs
     float rs = MQ2_Calculate_Rs(adc_avg);
 
@@ -113,21 +111,13 @@ float MQ2_Get_PPM(void)
     // 计算阻值比 Rs / R0
     float ratio = rs / s_mq2_r0;
 
-    // 在洁净空气或微小扰动下，比值等于或大于洁净空气阈值时，烟雾浓度视为 0
-//    if (ratio >= MQ2_CLEAN_AIR_RATIO)
-//    {
-//        return 0.0f;
-//    }
     if (ratio <= 0.05f)
     {
         ratio = 0.05f; // 防止下溢过载
     }
 
-    // 洁净空气理论底噪 PPM: clean_ppm = a * (9.83)^b
-    float clean_ppm = MQ2_SMOKE_A * powf(MQ2_CLEAN_AIR_RATIO, MQ2_SMOKE_B);
-
-    // 利用手册双对数拟合公式计算浓度: PPM = a * (Rs / R0)^b - clean_ppm
-    float ppm = (MQ2_SMOKE_A * powf(ratio, MQ2_SMOKE_B)) ;
+    // 利用手册双对数拟合公式计算浓度: PPM = a * (Rs / R0)^b
+    float ppm = MQ2_SMOKE_A * powf(ratio, MQ2_SMOKE_B);
 
     // 浓度数值范围约束
     if (ppm < 0.0f)
@@ -140,6 +130,15 @@ float MQ2_Get_PPM(void)
     }
 
     return ppm;
+}
+
+/*
+ * @brief  根据 10 次平均滤波采样计算并返回烟雾浓度 PPM 值
+ * @retval float 烟雾浓度 PPM (洁净空气下输出 0.0)
+ */
+float MQ2_Get_PPM(void)
+{
+    return MQ2_Calculate_PPM_From_ADC(MQ2_Get_Average_ADC(10));
 }
 
 /*

@@ -15,6 +15,8 @@ typedef struct {
 
 COMM_RxStatus COMM_GetRxStatus(void);
 uint8_t COMM_IsUnlocked(void);
+uint8_t COMM_IsSweeping(void);
+uint8_t COMM_HasStopRequest(void);
 
 void COMM_Init();
 void COMM_Transmit();

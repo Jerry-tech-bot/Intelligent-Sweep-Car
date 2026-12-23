@@ -709,3 +709,30 @@ uint16_t VL53L1X_GetDistance(void)
 
     return distance;
 }
+
+uint8_t VL53L1X_TryGetDistance(uint16_t *distance_mm)
+{
+    uint8_t ready = 0;
+    uint16_t distance = VL53L1X_INVALID_DISTANCE;
+
+    if (distance_mm == NULL)
+    {
+        return 0U;
+    }
+
+    if (VL53L1X_CheckDataReady(&ready) != VL53L1X_OK || ready == 0U)
+    {
+        return 0U;
+    }
+
+    if (VL53L1_RdWord(VL53L1_RESULT__FINAL_CROSSTALK_CORRECTED_RANGE_MM_SD0, &distance) != VL53L1X_OK)
+    {
+        VL53L1X_ClearInterrupt();
+        *distance_mm = VL53L1X_INVALID_DISTANCE;
+        return 1U;
+    }
+
+    VL53L1X_ClearInterrupt();
+    *distance_mm = distance;
+    return 1U;
+}

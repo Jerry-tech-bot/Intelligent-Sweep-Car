@@ -43,7 +43,8 @@ void OLED_Init(void)
  */
 void OLED_WR_CMD(uint8_t cmd)
 {
-	HAL_I2C_Mem_Write(&hi2c1 ,0x78,0x00,I2C_MEMADD_SIZE_8BIT,&cmd,1,0x100);
+	(void)cmd; // PB8/PB9 已改作第二路超声波，停用 OLED
+	// HAL_I2C_Mem_Write(&hi2c1 ,0x78,0x00,I2C_MEMADD_SIZE_8BIT,&cmd,1,0x100);
 }
 
 /**
@@ -54,7 +55,8 @@ void OLED_WR_CMD(uint8_t cmd)
  */
 void OLED_WR_DATA(uint8_t data)
 {
-	HAL_I2C_Mem_Write(&hi2c1 ,0x78,0x40,I2C_MEMADD_SIZE_8BIT,&data,1,0x100);
+	(void)data; // PB8/PB9 已改作第二路超声波，停用 OLED
+	// HAL_I2C_Mem_Write(&hi2c1 ,0x78,0x40,I2C_MEMADD_SIZE_8BIT,&data,1,0x100);
 }
 
 /**

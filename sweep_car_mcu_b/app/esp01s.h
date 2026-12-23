@@ -27,8 +27,8 @@ extern "C" {
 #endif
 
 /* 默认连接的 WiFi 参数 */
-#define ESP01S_DEFAULT_WIFI_SSID    "协同工作室"           // 目标 WiFi 名称
-#define ESP01S_DEFAULT_WIFI_PWD     "xtgzs02406"      // 目标 WiFi 密码
+#define ESP01S_DEFAULT_WIFI_SSID    "hid84149210的Mate 70"           // 目标 WiFi 名称
+#define ESP01S_DEFAULT_WIFI_PWD     "11111111"      // 目标 WiFi 密码
 
 /* 默认连接的 TCP 服务端参数 */
 #define ESP01S_DEFAULT_SERVER_IP    "broker.emqx.io" // 公网 MQTT Broker 域名

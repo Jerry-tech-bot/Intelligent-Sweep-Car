@@ -45,22 +45,39 @@ void MX_GPIO_Init(void)
   GPIO_InitTypeDef GPIO_InitStruct = {0};
 
   /* GPIO Ports Clock Enable */
+  __HAL_RCC_GPIOC_CLK_ENABLE();
   __HAL_RCC_GPIOD_CLK_ENABLE();
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(HCSR04_TRIG_GPIO_Port, HCSR04_TRIG_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOA, BRUSH_PWMA_Pin|BRUSH_PWMB_Pin|MOTOR_AIN1_Pin|MOTOR_AIN2_Pin
                           |VL53L1X_XSHUT_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, MOTOR_BIN1_Pin|MOTOR_BIN2_Pin|HCSR04_2_TRIG_Pin|HCSR04_TRIG_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, MOTOR_BIN1_Pin|MOTOR_BIN2_Pin|HCSR04_2_TRIG_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOA, VL53L1X_SCL_Pin|VL53L1X_SDA_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, MPU6050_SCL_Pin|MPU6050_SDA_Pin, GPIO_PIN_SET);
+
+  /*Configure GPIO pin : HCSR04_TRIG_Pin */
+  GPIO_InitStruct.Pin = HCSR04_TRIG_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(HCSR04_TRIG_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : HCSR04_ECHO_Pin */
+  GPIO_InitStruct.Pin = HCSR04_ECHO_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING_FALLING;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+  HAL_GPIO_Init(HCSR04_ECHO_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pins : BRUSH_PWMA_Pin BRUSH_PWMB_Pin MOTOR_AIN1_Pin MOTOR_AIN2_Pin */
   GPIO_InitStruct.Pin = BRUSH_PWMA_Pin|BRUSH_PWMB_Pin|MOTOR_AIN1_Pin|MOTOR_AIN2_Pin;
@@ -69,18 +86,18 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_MEDIUM;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : MOTOR_BIN1_Pin MOTOR_BIN2_Pin HCSR04_2_TRIG_Pin HCSR04_TRIG_Pin */
-  GPIO_InitStruct.Pin = MOTOR_BIN1_Pin|MOTOR_BIN2_Pin|HCSR04_2_TRIG_Pin|HCSR04_TRIG_Pin;
+  /*Configure GPIO pins : MOTOR_BIN1_Pin MOTOR_BIN2_Pin HCSR04_2_TRIG_Pin */
+  GPIO_InitStruct.Pin = MOTOR_BIN1_Pin|MOTOR_BIN2_Pin|HCSR04_2_TRIG_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_MEDIUM;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : HCSR04_2_ECHO_Pin HCSR04_ECHO_Pin */
-  GPIO_InitStruct.Pin = HCSR04_2_ECHO_Pin|HCSR04_ECHO_Pin;
+  /*Configure GPIO pin : HCSR04_2_ECHO_Pin */
+  GPIO_InitStruct.Pin = HCSR04_2_ECHO_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING_FALLING;
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
-  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+  HAL_GPIO_Init(HCSR04_2_ECHO_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pins : VL53L1X_SCL_Pin VL53L1X_SDA_Pin */
   GPIO_InitStruct.Pin = VL53L1X_SCL_Pin|VL53L1X_SDA_Pin;

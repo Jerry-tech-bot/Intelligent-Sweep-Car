@@ -3,8 +3,10 @@ MCU_B USART2 PA2 (TX) -> MCU_A USART3 PB11 (RX)
 MCU_A USART3 PB10 (TX) -> MCU_B USART2 PA3 (RX)
 
 协议见 car_protocol.h，以下均为十六进制字节，帧尾为 0D 0A。
-B -> A 运动：命令 0D 0A。01 前进、02 后退、03 停车、04 左转、05 右转。
+B -> A 运动：命令 0D 0A。01 前进、02 后退、03 停车、04 左转、05 右转、08 开始清扫、09 停止清扫。
 B -> A 授权：状态 状态反码 0D 0A。解锁 06 F9 0D 0A，上锁 07 F8 0D 0A。
+B -> A 视觉：AA 55 found err_x prox_y chk（6字节定长，由 K230 UART2 IO5/IO6 发给 MCU_B USART3 PB10/PB11，解锁后透传给 MCU_A）。
+             found: 0=无目标/1=锁定垃圾；err_x: int8(-100~+100，负左正右)；prox_y: uint8(0~100，越大越近)；chk = found ^ err_x ^ prox_y。
 A -> B 确认：解锁 86 79 0D 0A，上锁 87 78 0D 0A。
 A -> B 遥测：速度 里程 偏航角 0D 0A（各一字节，默认未启用）。
 

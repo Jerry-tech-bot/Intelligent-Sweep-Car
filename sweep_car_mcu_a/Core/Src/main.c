@@ -18,7 +18,6 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-#include "i2c.h"
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
@@ -59,7 +58,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-static uint8_t oled_ready;
+// static uint8_t oled_ready; // PB8/PB9 已改作第二路超声波，停用 OLED
 // MPU6050变量
 EulerAngles_t euler;
 float roll, pitch, yaw;
@@ -77,6 +76,34 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+/*
+static void HCSR04_Test(void)
+{
+    static uint32_t last_tx_ms = 0;
+    uint32_t now = HAL_GetTick();
+    if (now - last_tx_ms < 100U)
+    {
+        return;
+    }
+    last_tx_ms = now;
+
+    char buf[80];
+    int len = snprintf(buf, sizeof(buf),
+                       "HCSR04_1(PC13/14): %.1f cm | HCSR04_2(PB8/9): %.1f cm\r\n",
+                       HCSR04_GetDistanceById(0),
+                       HCSR04_GetDistanceById(1));
+    if (len > 0)
+    {
+        if (len >= (int)sizeof(buf))
+        {
+            len = (int)sizeof(buf) - 1;
+        }
+        HAL_UART_Transmit(&huart3, (uint8_t *)buf, (uint16_t)len, 20);
+    }
+}
+*/
+
+/* PB8/PB9 已改作第二路超声波，暂不启用 OLED 显示
 static void COMM_OLED_Test(void)
 {
     static uint32_t last_refresh;
@@ -106,6 +133,7 @@ static void COMM_OLED_Test(void)
     OLED_ShowDouble(1, 1, HCSR04_GetDistanceById(0), 3, 3, 12, 0);
     OLED_ShowDouble(1, 3, HCSR04_GetDistanceById(1), 3, 3, 12, 0);
 }
+*/
 
 /* USER CODE END 0 */
 
@@ -138,7 +166,6 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
-  MX_I2C1_Init();
   MX_TIM4_Init();
   MX_TIM2_Init();
   MX_USART3_UART_Init();
@@ -156,26 +183,28 @@ int main(void)
   BRUSH_SetSpeed(0, 0);
 
   // MPU6050初始化
-//  while (MPU6050_Init() != 0);
-//  MPU6050_Calibrate(200);
+  while (MPU6050_Init() != 0);
+  MPU6050_Calibrate(200);
 
   // 闭环控制初始化
-	// CONTROL_Init();
+	CONTROL_Init();
 
 	// VL53L1X初始化
-//	while (VL53L1X_Init() != 0);
-//	VL53L1X_GetDistance();
+	while (VL53L1X_Init() != 0);
+	VL53L1X_GetDistance();
 
   // HCSR04初始化
   HCSR04_Init();
 
-  // OLED初始化
+  // OLED初始化（PB8/PB9 已改作第二路超声波，暂不启用）
+  /*
   if (HAL_I2C_IsDeviceReady(&hi2c1, 0x78, 2, 10) == HAL_OK)
   {
     OLED_Init();
     OLED_Clear();
     oled_ready = 1;
   }
+  */
 	
 	// 双击通信初始化
   COMM_Init();
@@ -183,75 +212,21 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-	// 速度环测试
-	// CONTROL_Speed(100);
-
-	// 位置环测试
-	// CONTROL_Position(1000);
-
-	// 角度环测试
-	// CONTROL_Angle(0);
-	
-	// CONTROL_GoStraight(100);
-	
- 	// CONTROL_TurnRelativeAngle(-90); 
-	// CONTROL_TurnRelativeAngle(90); 
-	
-	// CONTROL_TurnAbsoluteAngle(0);
-	
-	// CONTROL_GoRelativePosition(300, 3000);
-	
-	// CONTROL_GoAbsolutePosition(300, 0);
-	
-//	CONTROL_TurnRelativeAngle(90);
-//	CONTROL_GoRelativePosition(300, 600);
-//	CONTROL_TurnRelativeAngle(-90);
-//	CONTROL_GoRelativePosition(300, 600);
-//	CONTROL_TurnRelativeAngle(-90);
-//	CONTROL_GoRelativePosition(300, 600);
-//	CONTROL_TurnRelativeAngle(-90);
-//	CONTROL_GoRelativePosition(300, 600);
-
-	// CONTROL_GoArc(300, 1000, 45);
-	
   // OLED测试
   // OLED_ShowString(1,1,"hello,world",12,0);
   while (1)
   {
-    // 编码器测速
-//    OLED_ShowDouble(1, 1, ENCODER_GetLeftSpeed(), 4, 3, 12, 0);
-//    OLED_ShowDouble(1, 3, ENCODER_GetLeftDistance(), 4, 3, 12, 0);
-//    OLED_ShowDouble(1, 5, ENCODER_GetRightSpeed(), 4, 3, 12, 0);
-//    OLED_ShowDouble(1, 7, ENCODER_GetRightDistance(), 4, 3, 12, 0);
-
-    // MPU6050姿态更新
+    // MPU6050姿态已在 10ms SysTick 中定时更新，主循环不再重复调用（防止软件 I2C 重入冲突）
     // MPU6050_QuaternionUpdate();
-//    MPU6050_GetEuler(&euler);
-//    roll = euler.roll;
-//    pitch = euler.pitch;
-//    yaw = euler.yaw;
-    // printf("%.2f, %.2f, %.2f\r\n", roll, pitch, yaw);
-
-		// VL53L1X测距
-//		uint16_t distance_mm = VL53L1X_GetDistance();
-//		OLED_ShowDouble(60, 1, distance_mm / 10.0, 3, 1, 12, 0);
 		
 		// 双机通信指令处理
 		COMM_Process();
-		// COMM_Transmit();
 
 		// 非阻塞双路超声波更新（可用 HCSR04_GetDistanceById(0/1) 获取最新距离）
 		HCSR04_Update();
+		// HCSR04_Test(); // 串口3（115200）每 200ms 打印两路超声波距离（双机联调时请注释）
 
-		COMM_OLED_Test();
-		// 避障测试
-		// CONTROL_AvoidObstacle(100);
-    // HCSR04测距
-    //		if (HAL_GetTick() - last_dist_time >= 60){
-    //        last_dist_time = HAL_GetTick();
-    //        distance = HCSR04_GetDistance();
-    //				OLED_ShowDouble(1, 2, distance, 3, 3, 12, 0);
-    //    }
+		// COMM_OLED_Test();
 
     /* USER CODE END WHILE */
 
