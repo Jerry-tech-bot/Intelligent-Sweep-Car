@@ -36,8 +36,8 @@ DISPLAY_SIZE = [800, 480]
 
 # 摄像头方向（依据板子资料：CSI2 需 id=2，默认 vflip=True；如画面左右颠倒请改 HMIRROR=True）
 SENSOR_ID = 2
-SENSOR_HMIRROR = True
-SENSOR_VFLIP = True
+SENSOR_HMIRROR = False
+SENSOR_VFLIP = False
 
 # UART2 引脚配置（CanMV-K230-LP4 V3.0 40Pin 排针默认: Pin17=IO5 TX, Pin20=IO6 RX）
 UART_TX_PIN = 5

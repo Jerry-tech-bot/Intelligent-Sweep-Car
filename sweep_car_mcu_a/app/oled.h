@@ -3,7 +3,7 @@
 
 #include "stm32f1xx_hal.h"
 #include "oledfont.h"
-// extern I2C_HandleTypeDef  hi2c1; // PB8/PB9 已改作第二路超声波，停用硬件 I2C1
+extern I2C_HandleTypeDef  hi2c1;
 
 void OLED_WR_CMD(uint8_t cmd);
 void OLED_WR_DATA(uint8_t data);

@@ -18,6 +18,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "i2c.h"
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
@@ -166,6 +167,7 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_I2C1_Init();
   MX_TIM4_Init();
   MX_TIM2_Init();
   MX_USART3_UART_Init();
@@ -180,7 +182,6 @@ int main(void)
 	
 	// 边刷电机初始化
 	BRUSH_Init();
-  BRUSH_SetSpeed(0, 0);
 
   // MPU6050初始化
   while (MPU6050_Init() != 0);
@@ -196,15 +197,12 @@ int main(void)
   // HCSR04初始化
   HCSR04_Init();
 
-  // OLED初始化（PB8/PB9 已改作第二路超声波，暂不启用）
-  /*
+  // OLED初始化（PB8/PB9 硬件 I2C1，检测到 OLED 设备时自动初始化）
   if (HAL_I2C_IsDeviceReady(&hi2c1, 0x78, 2, 10) == HAL_OK)
   {
     OLED_Init();
     OLED_Clear();
-    oled_ready = 1;
   }
-  */
 	
 	// 双击通信初始化
   COMM_Init();
@@ -212,21 +210,13 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  // OLED测试
-  // OLED_ShowString(1,1,"hello,world",12,0);
   while (1)
   {
-    // MPU6050姿态已在 10ms SysTick 中定时更新，主循环不再重复调用（防止软件 I2C 重入冲突）
-    // MPU6050_QuaternionUpdate();
-		
 		// 双机通信指令处理
 		COMM_Process();
 
 		// 非阻塞双路超声波更新（可用 HCSR04_GetDistanceById(0/1) 获取最新距离）
 		HCSR04_Update();
-		// HCSR04_Test(); // 串口3（115200）每 200ms 打印两路超声波距离（双机联调时请注释）
-
-		// COMM_OLED_Test();
 
     /* USER CODE END WHILE */
 
